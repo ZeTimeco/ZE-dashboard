@@ -7,6 +7,7 @@ import SidebarQueue from './Sidebar/SidebarQueue';
 import SidebarHomeCarStreet from './Sidebar/SidebarHomeCarStreet';
 import SidebarFoodDelivery from './Sidebar/SidebarFoodDelivery';
 import SidebarDelivery from './Sidebar/SidebarDelivery';
+import SlidebarBeautySalons from './Sidebar/SlidebarBeautySalons';
 
 // ─── Sidebar Skeleton ─────────────────────────────────────────────────────────
 function SidebarSkeleton() {
@@ -118,6 +119,7 @@ function MainLayout({ children }) {
     if (current_module_key === "queue") return <SidebarQueue {...sidebarProps} />;
     if (current_module_key === "food_delivery") return <SidebarFoodDelivery {...sidebarProps} />;
     if (current_module_key === "delivery") return <SidebarDelivery {...sidebarProps} />;
+    if (current_module_key === "beauty_salons") return <SlidebarBeautySalons {...sidebarProps} />;
     return null;
   };
 
