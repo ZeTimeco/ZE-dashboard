@@ -1913,7 +1913,30 @@
   "Are you sure you want to delete this table?":"هل أنت متأكد من رغبتك في حذف هذه الطاولة؟",
   "This table will be removed from your list and will no longer be available to customers.":"سيتم حذف هذه الطاولة من قائمتك ولن تكون متاحة بعد الآن للعملاء.",
   "EGP":"ج.م",
-  
+  "Employer supervision":"إشراف صاحب العمل",
+  "Pending procedures":"إجراءات معلقة",
+  "Today's revenue":"إيرادات اليوم",
+  "Direct waiting list":"قائمة انتظار مباشرة",
+  "The service is now available":"الخدمة متاحة الان",
+  "Waiting":"في الانتظار",
+  "Customers":"العملاء",
+  "Pending customer confirmations":"تأكيدات العملاء المعلقة",
+  "Rapid operational procedures":"إجراءات تشغيلية سريعة",
+  "Add entry without an appointment":"اضافة دخول بدون موعد",
+  "New booking":"حجز جديد",
+  "Financial Affairs":"الشؤون المالية",
+  "Team roster":"قائمة الفريق",
+  "Summary of recent activity":"موجز النشاط الأخير",
+  "View all":"عرض الكل",
+  "The customer chose":"اختر العميل",
+  "Create a service provider booking":"إنشاء حجز لمقدم الخدمة",
+  "Home service":"خدمة المنزلية",
+  "salon":"صالون",
+  "Customer address":"عنوان العميل",
+  "Enter customer address":"أدخل عنوان العميل",
+  "Travel distance from the salon":"مسافة السفر من الصالون",
+  "Select customer address":"اختر عنوان العميل",
+
 
   "":""
 }

@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import Queue_Module from './Queue_Module/Services/page';
 import { useRouter } from 'next/navigation';
 import Delivery_ModulePage from './Delivery_Module/page';
+import Beauty_salonsPage from './Beauty_salons/page';
 
 
 function HomePage() {
@@ -46,6 +47,8 @@ function HomePage() {
       content = <Queue_Module />
     } else if (current_module_key === 'delivery') {
       content = <Delivery_ModulePage />
+    }else if (current_module_key === 'beauty_salons') {
+      content = <Beauty_salonsPage />
     }
     else {
       content =(
