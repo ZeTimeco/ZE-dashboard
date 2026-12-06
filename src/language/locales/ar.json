@@ -1936,6 +1936,24 @@
   "Enter customer address":"أدخل عنوان العميل",
   "Travel distance from the salon":"مسافة السفر من الصالون",
   "Select customer address":"اختر عنوان العميل",
+  "Service Subtotal":"المجموع الفرعي للخدمة",
+  "Select date and time":"اختر التاريخ والوقت",
+  "Special Notes/Instructions":"ملاحظات / تعليمات خاصة",
+  "Service provider booking: It is automatically confirmed upon creation.":"حجز مقدم الخدمة: يتم تأكيده تلقائيًا عند الإنشاء.",
+  "Service subtotal":"المجموع الفرعي للخدمة",
+  "base price":"السعر الأساسي",
+  "kilo":"كيلو",
+  "distance":"المسافة",
+  "Service booking":"حجز الخدمة",
+  "Add a client without prior booking":"إضافة عميل بدون حجز مسبق",
+  "Choose the service and expert":"اختر الخدمة والخبير",
+  "Add client":"إضافة عميل",
+  "Add a new client":"إضافة عميل جديد",
+  "Customer's full name":"اسم العميل الكامل",
+  "Write the customer's full name":"اكتب اسم العميل بالكامل",
+  "Choosing the service and expert":"اختيار الخدمة والخبير",
+  "Selected services":"الخدمات المختارة",
+  
 
 
   "":""

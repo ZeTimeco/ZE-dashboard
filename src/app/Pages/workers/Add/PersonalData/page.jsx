@@ -327,7 +327,7 @@ function PersonalDataPage({
                   }
                 }}
                 placeholder="000000000"
-                className={`h-15 p-3 w-full border border-l-0 rounded-3px rounded-l-none placeholder-[#9A9A9A] placeholder:text-sm outline-none transition focus:border-primary text-[#364152] ${
+                className={`h-15 p-3 w-full border border-l-0 rounded-3px rounded-l-none placeholder-[#9A9A9A] placeholder:text-sm outline-none transition  text-[#364152] ${
                   errors?.phone ? 'border-red-500' : 'border-[#C8C8C8]'
                 }`}
               />
@@ -360,7 +360,7 @@ function PersonalDataPage({
               </div>
 
               {openCountry && (
-                <div className="absolute left-0 right-auto sm:left-0 top-full mt-1 w-[260px] max-w-[90vw] border border-[#C8C8C8] bg-white rounded-3px shadow-xl z-50 overflow-hidden">
+                <div className="absolute left-0 right-auto sm:left-0  mt-1 w-[260px] max-w-[90vw] border border-[#C8C8C8] bg-white rounded-3px shadow-xl z-50 overflow-hidden">
                   {/* Search box */}
                   <div className="p-2 border-b border-gray-100 bg-[#FAFAFA]">
                     <input

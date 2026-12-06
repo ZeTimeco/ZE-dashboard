@@ -1937,7 +1937,23 @@
   "Enter customer address":"Enter customer address",
   "Travel distance from the salon":"Travel distance from the salon",
   "Select customer address":"Select customer address",
-  
+  "Service Subtotal":"Service Subtotal",
+  "Select date and time":"Select date and time",
+  "Special Notes/Instructions":"Special Notes/Instructions",
+  "Service provider booking: It is automatically confirmed upon creation.":"Service provider booking: It is automatically confirmed upon creation.",
+  "Service subtotal":"Service subtotal",
+  "base price":"base price",
+  "kilo":"kilo",
+  "distance":"distance",
+  "Service booking":"Service booking",
+  "Add a client without prior booking":"Add a client without prior booking",
+  "Choose the service and expert":"Choose the service and expert",
+  "Add client":"Add client",
+  "Add a new client":"Add a new client",
+  "Customer's full name":"Customer's full name",
+  "Write the customer's full name":"Write the customer's full name",
+  "Choosing the service and expert":"Choosing the service and expert",
+  "Selected services":"Selected services",
   
   
   "":""
