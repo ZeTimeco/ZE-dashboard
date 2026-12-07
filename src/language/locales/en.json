@@ -1958,7 +1958,20 @@
   "Preview the queue":"Preview the queue",
   "Appointed position":"Appointed position",
   "Expected waiting time":"Expected waiting time",
+  "Schedule and reservations":"Schedule and reservations",
+  "Today's appointments and new booking requests":"Today's appointments and new booking requests",
+  "everyone":"Everyone",
+  "Awaiting confirmation":"Awaiting confirmation",
+  "Under implementation":"Under implementation",
+  "Home visits":"Home visits",
+  "Service completion":"Service completion",
+  "the details":"the details",
+  "Attendance check-in":"Attendance check-in",
   
+
+
+
+
   
   "":""
 }

@@ -33,7 +33,7 @@ function SlidebarBeautySalons({ isSidebarOpen, setIsSidebarOpen }) {
     },
     {
       key: "Reservations",
-      path: "/Pages/Delivery/Delivery_Module",
+      path: "/Pages/requests/Beauty_salons",
       icon: "/images/icons/Connections.svg",
     },
     {
