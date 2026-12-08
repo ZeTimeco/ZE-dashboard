@@ -4,6 +4,7 @@ import Home_Car_Module from './Home_Car_Module/Service/page';
 import StreetAssistant_Module from './StreetAssistant_Module/Service/page';
 import Property_Module from './Property_Module/Service/page';
 import NoModuleAvailable from '@/app/Components/DaialogsOfNavbar/NoModuleAvailable';
+import Beauty_salons from './Beauty_salons/page';
 
 
 function Servicespage() {
@@ -24,7 +25,10 @@ function Servicespage() {
   }else if (current_module_key === 'property_rental') {
     content = <Property_Module/>;
 
-  } else {
+  } else if (current_module_key === 'beauty_salons') {
+    content = <Beauty_salons/>;
+
+  }else {
     content = <NoModuleAvailable/>
   }
   return (

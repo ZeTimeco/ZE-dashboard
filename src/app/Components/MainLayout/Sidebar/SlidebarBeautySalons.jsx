@@ -43,7 +43,7 @@ function SlidebarBeautySalons({ isSidebarOpen, setIsSidebarOpen }) {
     },
     {
       key: "Services",
-      path: "/Pages/Services/StreetAssistant_Module/Service",
+      path: "/Pages/Services/Beauty_salons",
       icon: "/images/icons/cut.svg",
     },
     {

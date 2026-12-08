@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next'
 import BasicInfoPage from './BasicInfo/page'
 import CustomerPage from './Customer/page'
 import AddressPage from './Address/page'
+import ServicesPage from './Services/page'
+import PaymentDetailsPage from './PaymentDetails/page'
 
 function DetailsPage({open , setOpen}) {
   const {t} = useTranslation()
@@ -40,7 +42,24 @@ function DetailsPage({open , setOpen}) {
 
           <BasicInfoPage />
           <CustomerPage />
+          <ServicesPage />
           <AddressPage />
+          <PaymentDetailsPage />
+
+
+
+          <section  className='flex gap-3 w-[60%]' >
+            <button 
+              className='bg-primary text-white font-medium h-14 w-full cursor-pointer rounded-3px transition-colors duration-200 flex items-center justify-center'
+            >
+              {t('approval')}
+            </button>
+            <button 
+              className='border border-[#B42318] text-[#B42318] font-medium h-14 w-full cursor-pointer rounded-3px transition-colors duration-200 flex items-center justify-center'
+            >
+              {t('to reject')}
+            </button>
+          </section>
 
           
 
