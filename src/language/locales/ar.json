@@ -1971,12 +1971,33 @@
   "Branch Services Directory":"دليل خدمات الفرع",
   "Packages, prices, and number of sessions":"الباقات الاسعار وعدد الجلسات",
   "Add service":"اضافة خدمة",
+  "Adding a new service":"إضافة خدمة جديدة",
+  "Choose a service approved from the unified Zetem services directory.":"اختيار خدمة معتمدة من دليل خدمات زيتيم الموحد",
+  "The names and classifications of services are standardized and officially approved on the Zetim platform to ensure the quality of the search.":"أسماء وتصنيفات الخدمات موحدة ومعتمدة رسمياً على منصة زيتيم لضمان جودة البحث.",
+  "Choose from the unified guide":"اختر من الدليل الموحد",
+  "Service image":"صورة الخدمة",
+  "Enter service description":"أدخل وصف الخدمة",
+  "Staff selection":"اختيار الموظفين",
+  "Service price":"سعر الخدمة ",
+  "Service duration (in minutes)":"مدة الخدمة (بالدقائق)",
+  "It can be served at home":"يمكن تقديمها في المنزل",
+  "Selected staff":"الموظفين المختارة",
+  "In addition to branch services":"اضافة الي خدمات الفرع",
+  "Branch pricing and duration adjustments, and the availability of home visits.":"تعديل تسعير الفرع والمدة واتاحة الزيارات المنزلية",
+  "Edit service data":"تعديل بيانات الخدمة",
+  "Settings and Profile":"الاعدادات والملف التعريفي",
+  "Roles, branches, and operational options":"الادوار, الفروع, والخيارات التشغيلية",
+  "Golden Business Package":"باقة الأعمال الذهبية",
+  "Branch consumption":"استهلاك الفروع",
+  "branches":"فروع",
+  "Staff capacity":"سعة طاقم العمل",
+  "employees":"موظفين",
+  "Renewed on":"تتجدد بتاريخ ",
+  "Rules and regulations for immediate operation":"قواعد وضوابط التشغيل الفوري",
+  "Immediate and direct acceptance without waiting for manual confirmation":"قبول فوري ومباشر دون انتظار التأكيد اليدوي",
+  "Temporary emergency closure of the branch":"الإغلاق الطارئ المؤقت للفرع",
+  "New booking requests are temporarily suspended.":"إيقاف استقبال طلبات الحجز الجديدة مؤقتاً",
   
-  
-
-
-
-
 
 
 

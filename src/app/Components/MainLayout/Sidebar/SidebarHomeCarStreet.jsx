@@ -34,7 +34,7 @@ function SidebarHomeCarStreet({ isSidebarOpen, setIsSidebarOpen }) {
 
   const settingsNavItems = [
     { key: 'Activity settings', path: '/Pages/Activity_Settings', icon: '/images/icons/Activity_settings.svg' },
-    { key: 'Settings',          path: '/Pages/settings',          icon: '/images/icons/settings.svg' },
+    { key: 'Settings',          path: '/Pages/settings/All_Module',          icon: '/images/icons/settings.svg' },
   ];
 
   const isItemActive = (item) =>

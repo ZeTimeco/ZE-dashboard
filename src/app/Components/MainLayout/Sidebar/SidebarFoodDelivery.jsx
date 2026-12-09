@@ -75,7 +75,7 @@ function SidebarFoodDelivery({ isSidebarOpen, setIsSidebarOpen }) {
     },
     {
       key: "Settings",
-      path: "/Pages/settings",
+      path: "/Pages/settings/All_Module",
       icon: "/images/icons/settings.svg",
     },
   ];
