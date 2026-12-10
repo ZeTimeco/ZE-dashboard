@@ -1,3 +1,4 @@
+"use client"
 import { styled, Switch } from '@mui/material';
 import React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -89,7 +90,7 @@ function Content() {
 
         </section>
 
-        <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4'>
+        <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 rounded-3px'>
 
           <header>
               <h1 className='text-[#364152] text-base font-medium'>{t('Rules and regulations for immediate operation')}</h1>
