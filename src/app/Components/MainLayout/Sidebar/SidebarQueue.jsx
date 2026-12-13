@@ -38,7 +38,7 @@ function SidebarQueue({ isSidebarOpen, setIsSidebarOpen }) {
     },
     {
       key: "pending list",
-      path: "/Pages/Pending_List",
+      path: "/Pages/Pending_List/Queue_Module",
       icon: "/images/icons/loading-black.svg",
     },
     {

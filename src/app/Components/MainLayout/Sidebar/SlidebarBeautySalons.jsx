@@ -38,7 +38,7 @@ function SlidebarBeautySalons({ isSidebarOpen, setIsSidebarOpen }) {
     },
     {
       key: "Pending",
-      path: "/Pages/Bill/Delivery_Module",
+      path: "/Pages/Pending_List/Beauty_salons_Module",
       icon: "/images/icons/people.svg",
     },
     {

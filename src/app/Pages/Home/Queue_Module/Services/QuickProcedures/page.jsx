@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
-import AddPage from '@/app/Pages/Pending_List/Add/page'
+import AddPage from '@/app/Pages/Pending_List/Queue_Module/Add/page'
 
 function QuickProceduresPage({getcounters}) {
   const {t} = useTranslation()

@@ -12,7 +12,7 @@ import { getWaitingListThunk, getwaitlistAnalysisThunk } from '@/redux/slice/Pen
 import Pagination from './List/Pagination';
 import { motion } from 'framer-motion'
 
-function Pending_ListPage() {
+function Queue_ModulePage() {
   const {t} = useTranslation();
   const [activeTab, setActiveTab] = useState('coming');
   const [openAdd , setOpenAdd] = useState(false)
@@ -87,4 +87,4 @@ function Pending_ListPage() {
   )
 }
 
-export default Pending_ListPage
+export default Queue_ModulePage
