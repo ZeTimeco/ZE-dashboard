@@ -1,61 +1,108 @@
 "use client"
-import React, { useState } from 'react'
+import React from 'react'
 import { useTranslation } from 'react-i18next'
-import AddPage from './Add/page'
+import { motion } from 'framer-motion'
+
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.05,
+    },
+  },
+}
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.25, ease: 'easeOut' },
+  },
+}
 
 function Cards() {
   const {t} = useTranslation()
 
-
   return (
-    <main className='grid grid-cols-2 gap-6 mt-6  ' >
+    <motion.main
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+      className='grid grid-cols-2 gap-6 mt-6'
+    >
+      <motion.section
+        variants={cardVariants}
+        whileHover={{ y: -2, transition: { duration: 0.2 } }}
+        className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] border border-transparent hover:border-gray-200/70 p-4 rounded-3px bg-white transition-all duration-200'
+      >
+        <div className='flex justify-between'>
+          <div className='flex gap-1'>
+            <p className='bg-primary w-10 h-10 rounded-full text-white flex justify-center items-center transition-transform duration-200 hover:scale-105'>#1</p>
+            <div className='flex flex-col gap-px'>
+              <h1 className='text-[#364152] text-base font-medium'>فاطمة المنصور</h1>
+              <h3 className='text-[#939393] text-base font-normal'>مناكير سبا وأظافر جل متكاملة • سارة السيد</h3>
+            </div>
+          </div>
 
-    <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 rounded-3px '>
-      <div className='flex justify-between'>
+          <div>
+            <p className='flex gap-1 items-center'>
+              <span><img src="/images/icons/clock-yellow.svg" alt="" className="transition-transform duration-200 hover:scale-110" /></span>
+              <span className='text-[#364152] text-sm font-normal'>12 دقيقة انتظار</span>
+            </p>
 
-        <div className='flex gap-1'>
-          <p className='bg-primary w-10 h-10 rounded-full text-white flex justify-center items-center'>#1</p>
-          <div className='flex flex-col gap-px'>
-            <h1 className='text-[#364152] text-base font-medium'>فاطمة المنصور</h1>
-            <h3 className='text-[#939393] text-base font-normal'>مناكير سبا وأظافر جل متكاملة • سارة السيد</h3>
+            <p className='text-[#939393] text-sm font-normal'>انضم عند 11:15</p>
           </div>
         </div>
 
-        <div>
-          <p className='flex gap-1'>
-            <span><img src="/images/icons/clock-yellow.svg" alt="" /></span>
-            <span className='text-[#364152] text-sm font-normal'>12 دقيقة انتظار</span>
-          </p>
+        <div className='border border-[#E3E8EF] my-4'></div>
 
-          <p className='text-[#939393] text-sm font-normal'>انضم عند 11:15</p>
+        {/* btn */}
+        <div className='flex gap-2'>
+          <div className='flex gap-2 w-[80%]'>
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.015, backgroundColor: '#FAF0D7' }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+              className='w-full border border-primary bg-[#FDF7E8] text-primary h-14 px-4 rounded-3px cursor-pointer transition-all duration-200'
+            >
+              {t('Calling the customer')}
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.015, filter: 'brightness(1.05)' }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+              className='w-full bg-primary text-white h-14 px-4 rounded-3px cursor-pointer shadow-xs hover:shadow-md transition-all duration-200'
+            >
+              {t('Start Service')}
+            </motion.button>
+          </div>
+          <div className='flex gap-2 w-[20%]'>
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04, backgroundColor: '#F5F5F5' }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+              className='border border-[#DDDDDD66] hover:border-[#CDD5DF] bg-[#FDFDFD] w-full rounded-3px flex justify-center items-center cursor-pointer transition-colors duration-200'
+            >
+              <img src="/images/icons/arrow-up.svg" alt="" />
+            </motion.button>
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.04, backgroundColor: '#F5F5F5' }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 22 }}
+              className='border border-[#DDDDDD66] hover:border-[#CDD5DF] bg-[#FDFDFD] w-full rounded-3px flex justify-center items-center cursor-pointer transition-colors duration-200'
+            >
+              <img src="/images/icons/ArrowDown_gray.svg" alt="" />
+            </motion.button>
+          </div>
         </div>
-        
-      </div>
-
-      <div className='border border-[#E3E8EF] my-4'></div>
-
-      {/* btn */}
-      <div className='flex gap-2'>
-        <div className='flex gap-2 w-[80%]'>
-          <button className='w-full border border-primary bg-[#FDF7E8] text-primary h-14 px-4 rounded-3px cursor-pointer'>
-            {t('Calling the customer')}
-          </button>
-
-          <button className='w-full bg-primary  text-white h-14 px-4 rounded-3px cursor-pointer'>
-            {t('Start Service')}
-          </button>
-        </div>
-        <div className='flex gap-2  w-[20%]'>
-          <button className='border border-[#DDDDDD66] bg-[#FDFDFD] w-full rounded-3px flex justify-center items-center cursor-pointer'><img src="/images/icons/arrow-up.svg" alt="" /></button>
-          <button className='border border-[#DDDDDD66] bg-[#FDFDFD] w-full rounded-3px flex justify-center items-center cursor-pointer'><img src="/images/icons/ArrowDown_gray.svg" alt="" /></button>
-        </div>
-      </div>
-
-    </section>
-
-
-      
-    </main>
+      </motion.section>
+    </motion.main>
   )
 }
 

@@ -180,3 +180,27 @@ export const ReadyOrder = async(orderId)=>{
   const response = await API.post(`/provider/food-delivery/orders/${orderId}/ready` )
   return response.data
 }
+
+//salon
+//************************************************* */
+
+
+export const getBookingList = async (filters = {}) => {
+  const response = await API.get('/provider/beauty-salons/bookings', {
+    params: {
+      service_place: filters.service_place || undefined,
+      status: filters.status || undefined,
+      date_from: filters.date_from || undefined,
+      date_to: filters.date_to || undefined,
+      page: filters.page || undefined,
+      per_page: filters.per_page || undefined,
+    },
+  });
+
+  return response.data;
+};
+
+export const getBookingDetails = async(bookingID)=>{
+  const response = await API.get(`/provider/beauty-salons/bookings/${bookingID}`)
+  return response.data
+}

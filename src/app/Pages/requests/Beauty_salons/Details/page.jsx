@@ -1,15 +1,28 @@
 "use client"
 import { Dialog } from '@mui/material'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import BasicInfoPage from './BasicInfo/page'
 import CustomerPage from './Customer/page'
 import AddressPage from './Address/page'
 import ServicesPage from './Services/page'
 import PaymentDetailsPage from './PaymentDetails/page'
+import { useDispatch, useSelector } from 'react-redux'
+import { getBookingDetailsThunk } from '@/redux/slice/Requests/RequestsSlice'
 
-function DetailsPage({open , setOpen}) {
+function DetailsPage({open , setOpen , id}) {
   const {t} = useTranslation()
+  const dispatch =useDispatch()
+  const {getBookingDetails} = useSelector((state)=>state.requests)
+
+  useEffect(()=>{
+    if(id){
+      dispatch(getBookingDetailsThunk(id))
+    }
+  },[dispatch , id])
+  
+    console.log('getBookingDetails' , getBookingDetails);
+
   return (
     <>
       <Dialog
@@ -41,11 +54,11 @@ function DetailsPage({open , setOpen}) {
       
         <div className='flex flex-col gap-4  px-6 mb-4'>
 
-          <BasicInfoPage />
-          <CustomerPage />
-          <ServicesPage />
-          <AddressPage />
-          <PaymentDetailsPage />
+          <BasicInfoPage       getBookingDetails={getBookingDetails}/>
+          <CustomerPage        getBookingDetails={getBookingDetails}/>
+          <ServicesPage        getBookingDetails={getBookingDetails}/>
+          <AddressPage         getBookingDetails={getBookingDetails}/>
+          <PaymentDetailsPage  getBookingDetails={getBookingDetails}/>
 
 
 

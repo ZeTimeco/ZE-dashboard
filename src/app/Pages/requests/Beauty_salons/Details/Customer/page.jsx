@@ -3,7 +3,7 @@ import { t } from 'i18next'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-function CustomerPage() {
+function CustomerPage({getBookingDetails}) {
   const {t} = useTranslation()
 
   return (
@@ -15,7 +15,7 @@ function CustomerPage() {
         </div>
         <div className='flex flex-col gap-1'>
           <p className='text-[#808080] text-base font-normal'>{t('Customer')}</p>
-          <p className='text-[#0B2C3E] text-base font-medium'>ريم العلي</p>
+          <p className='text-[#0B2C3E] text-base font-medium'> {getBookingDetails?.customer_name}</p>
         </div>
       </section>
 
@@ -24,9 +24,12 @@ function CustomerPage() {
           <img src="/images/icons/chat_yellow.svg" alt="" />
         </button>
 
-        <button className='border border-primary w-11 h-11 rounded-full flex justify-center items-center cursor-pointer'>
-          <img src="/images/icons/call_yellow.svg" alt="" />
-        </button>
+        <a
+          href={`tel:${getBookingDetails?.customer_phone}`}
+          className='border border-primary w-11 h-11 rounded-full flex justify-center items-center cursor-pointer'
+        >
+          <img src="/images/icons/call_yellow.svg" alt="Call" />
+        </a>
 
       </section>
       

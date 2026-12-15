@@ -3,7 +3,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import Button from '@mui/material/Button'
 
-function PaymentDetailsPage() {
+function PaymentDetailsPage({getBookingDetails}) {
   const {t} = useTranslation();
 
   return (
@@ -13,24 +13,24 @@ function PaymentDetailsPage() {
       <section className='flex flex-col gap-2 my-4'>
         <div className='flex justify-between'>
             <h2 className='text-[#575757] text-base font-medium'>{t('the price')}</h2>
-            <h1 className='text-[#575757] text-base font-medium'>120 {t('EGP')}</h1>
+            <h1 className='text-[#575757] text-base font-medium'>{getBookingDetails?.total_amount}  {t('EGP')}</h1>
         </div>
 
         <div className='flex justify-between'>
             <h2 className='text-[#575757] text-base font-medium'>{t('Discount value')}</h2>
-            <h1 className='text-[#F04438] text-base font-medium'> -120 {t('EGP')}</h1>
+            <h1 className='text-[#F04438] text-base font-medium'> 0 {t('EGP')}</h1>
         </div>
 
         <div className='flex justify-between'>
             <h2 className='text-[#575757] text-base font-medium'>{t('payment method')}</h2>
-            <h1 className='text-primary text-base font-medium'>دفع إلكتروني</h1>
+            <h1 className='text-primary text-base font-medium'>{getBookingDetails?.payment_method} </h1>
         </div>
 
         <div className='border border-dashed border-[#CDD5DF] my-2'></div>
 
         <div className='flex justify-between'>
-            <h2 className='text-[#0F022E] text-lg font-medium'>{t('payment method')}</h2>
-            <h1 className='text-primary text-lg font-semibold'>120 {t('EGP')}</h1>
+            <h2 className='text-[#0F022E] text-lg font-medium'>{t('Total amount')}</h2>
+            <h1 className='text-primary text-lg font-semibold'>{getBookingDetails?.total_amount} {t('EGP')}</h1>
         </div>
 
       </section>

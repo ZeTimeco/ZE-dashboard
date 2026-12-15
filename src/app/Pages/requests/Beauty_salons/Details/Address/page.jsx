@@ -3,7 +3,7 @@ import { t } from 'i18next'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
-function AddressPage() {
+function AddressPage({getBookingDetails}) {
   const {t} = useTranslation()
 
   return (
