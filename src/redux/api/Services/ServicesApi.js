@@ -375,12 +375,23 @@ export const getEditDetails = async(id)=>{
 }
 
 export const editServices = async(id , formData)=>{
-  const response = await API.post(`/provider/beauty-salons/services/${id}`, formData)
+  const config = formData instanceof FormData
+    ? { headers: { 'Content-Type': 'multipart/form-data' } }
+    : undefined;
+  const response = await API.post(`/provider/beauty-salons/services/${id}`, formData, config)
   return response.data
 }
 
 export const getbranches = async()=>{
   const response = await API.get(`/provider/beauty-salons/branches`)
+  return response.data
+}
+
+export const addServices = async(formData)=>{
+  const config = formData instanceof FormData
+    ? { headers: { 'Content-Type': 'multipart/form-data' } }
+    : undefined;
+  const response = await API.post(`/provider/beauty-salons/services`, formData, config)
   return response.data
 }
 

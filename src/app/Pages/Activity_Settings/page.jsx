@@ -7,6 +7,7 @@ import Home_Car_Street_Module from './Home_Car_Street_Module/page';
 import Queue_Module from './Queue_Module/page';
 import FoodDelivery_Module from './FoodDelivery_Module/page';
 import Delivery_Module from './Delivery_Module/page';
+import Beauty_salons_Module from './Beauty_salons_Module/page';
 
 
 function settingsPage() {
@@ -40,6 +41,8 @@ function settingsPage() {
       content = <FoodDelivery_Module />
     } else if (current_module_key === 'delivery'){
       content = <Delivery_Module />
+    }else if (current_module_key === 'beauty_salons'){
+      content = <Beauty_salons_Module />
     }
      else {
       content =(

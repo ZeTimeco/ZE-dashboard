@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content'
 import { useDispatch, useSelector } from 'react-redux'
-import { getbranchesThunk, getcatalogThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
+import { addServicesThunk, getbranchesThunk, getcatalogThunk, getSericesSalonThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
 
 function AddPage({open , setOpen}) {
   const {t} = useTranslation()
@@ -33,7 +33,55 @@ function AddPage({open , setOpen}) {
   useEffect(()=>{
     dispatch(getbranchesThunk())
   },[dispatch])
-  console.log('getbranches' , getbranches);
+
+  const initialFormData = {
+    salon_id: 1,
+    name_ar: '',
+    name_en: '',
+    description_ar: '',
+    description_en: '',
+    price: '',
+    duration_minutes: '',
+    sale_price: '',
+    category_id: '',
+    branch_id: '',
+    is_home_service: 1,
+    for_men: 1,
+    for_women: 1,
+    for_kids: 0,
+    stylist_ids: [],
+    catalog_id: '',
+    image: null,
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
+  
+  const handleSave = async () => {
+    try {
+      let payload = formData;
+      if (formData.image instanceof File) {
+        const fd = new FormData();
+        Object.entries(formData).forEach(([key, value]) => {
+          if (value === null || value === undefined || value === '') return;
+          if (Array.isArray(value)) {
+            value.forEach((item) => fd.append(`${key}[]`, item));
+          } else {
+            fd.append(key, value);
+          }
+        });
+        payload = fd;
+      }
+
+      await dispatch(addServicesThunk({ formData: payload })).unwrap();
+
+      await dispatch(getSericesSalonThunk());
+      setFormData(initialFormData);
+      setOpen(false);
+    } catch (error) {
+      console.log("Error adding service:", error);
+    }
+  };
+
 
   return (
     <MotionConfig reducedMotion="user">
@@ -80,6 +128,8 @@ function AddPage({open , setOpen}) {
             teamSearch={teamSearch}
             setTeamSearch={setTeamSearch}
             getbranches={getbranches}
+            formData={formData}
+            setFormData={setFormData}
           />
         </div>
 
@@ -91,6 +141,7 @@ function AddPage({open , setOpen}) {
             whileHover={{ scale: 1.015, filter: 'brightness(1.05)' }}
             whileTap={{ scale: 0.985 }}
             transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+            onClick={handleSave}
             className='bg-primary text-white font-medium h-14 w-full cursor-pointer rounded-3px shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center'
           >
             {t('In addition to branch services')}

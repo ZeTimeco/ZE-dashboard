@@ -5,16 +5,16 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content'
 import { useDispatch, useSelector } from 'react-redux'
-import { getbranchesThunk, getcatalogThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
+import { editServicesThunk, getbranchesThunk, getcatalogThunk, getEditDetailsThunk, getSericesSalonThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
 
-function EditPage({open , setOpen}) {
+function EditPage({open , setOpen ,id}) {
   const {t} = useTranslation()
 
   //api
   const [search, setSearch] = useState('')
   const [teamSearch, setTeamSearch] = useState('')
   const dispatch = useDispatch()
-  const {getcatalog, getteam, getbranches} = useSelector((state)=>state.services)
+  const {getcatalog, getteam, getbranches , getEditDetails} = useSelector((state)=>state.services)
   useEffect(()=>{
     const timer = setTimeout(() => {
       dispatch(getcatalogThunk({ search }))
@@ -32,6 +32,74 @@ function EditPage({open , setOpen}) {
   useEffect(()=>{
     dispatch(getbranchesThunk())
   },[dispatch])
+
+  useEffect(()=>{
+    if(open && id){
+      dispatch(getEditDetailsThunk(id))
+    }
+  },[dispatch , id, open])
+
+  console.log('getEditDetails' , getEditDetails);
+
+  const initialFormData = {
+    salon_id: 1,
+    name_ar: '',
+    name_en: '',
+    description_ar: '',
+    description_en: '',
+    price: '',
+    duration_minutes: '',
+    sale_price: '',
+    category_id: '',
+    branch_id: '',
+    is_home_service: 1,
+    for_men: 1,
+    for_women: 1,
+    for_kids: 0,
+    stylist_ids: [],
+    catalog_id: '',
+    image: null,
+    is_active: 1,
+  };
+
+  const [formData, setFormData] = useState(initialFormData);
+
+  useEffect(() => {
+    const data = getEditDetails?.service;
+
+    if (data) {
+      setFormData({
+        salon_id: data.salon_id || 1,
+        name_ar: data.name_ar || data.name || '',
+        name_en: data.name_en || data.name || '',
+        description_ar: data.description || '',
+        description_en: data.description_en || '',
+        price: data.price ?? '',
+        duration_minutes: data.duration_minutes ?? '',
+        sale_price: data.sale_price ?? '',
+        category_id: data.category_id || data.category?.id || '',
+        branch_id: data.branch_id || data.salon_id || '',
+        is_home_service: data.is_home_service ? 1 : 0,
+        for_men: data.for_men ? 1 : 0,
+        for_women: data.for_women ? 1 : 0,
+        for_kids: data.for_kids ? 1 : 0,
+        stylist_ids: data.stylists?.map(stylist => stylist.id) || data.stylist_ids || [],
+        catalog_id: data.catalog_id || data.catalog?.id || '',
+        image: null,
+        is_active: data.is_active ? 1 : 0,
+      });
+    }
+  }, [getEditDetails]);
+
+  const handleSave = async () => {
+    try {
+      await dispatch(editServicesThunk({ id, formData})).unwrap();
+      setFormData(initialFormData);
+      setOpen(false);
+    } catch (error) {
+      console.log("Error editing service:", error);
+    }
+  };
 
   return (
     <MotionConfig reducedMotion="user">
@@ -78,6 +146,9 @@ function EditPage({open , setOpen}) {
             teamSearch={teamSearch}
             setTeamSearch={setTeamSearch}
             getbranches={getbranches}
+            formData={formData}
+            setFormData={setFormData}
+            getEditDetails={getEditDetails}
           />
         </div>
 
@@ -89,6 +160,7 @@ function EditPage({open , setOpen}) {
             whileHover={{ scale: 1.015, filter: 'brightness(1.05)' }}
             whileTap={{ scale: 0.985 }}
             transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+            onClick={handleSave}
             className='bg-primary text-white font-medium h-14 w-full cursor-pointer rounded-3px shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-center'
           >
             {t('Save changes')}

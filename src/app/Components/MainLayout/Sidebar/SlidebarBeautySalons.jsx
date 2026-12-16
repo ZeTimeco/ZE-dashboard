@@ -64,7 +64,7 @@ function SlidebarBeautySalons({ isSidebarOpen, setIsSidebarOpen }) {
     },
     {
       key: "Settings",
-      path: "/Pages/settings/Beauty_salons_Modules",
+      path: "/Pages/settings/All_Module",
       icon: "/images/icons/settings.svg",
     },
   ];

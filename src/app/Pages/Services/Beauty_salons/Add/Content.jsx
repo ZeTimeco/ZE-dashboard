@@ -37,7 +37,7 @@ const dropdownVariants = {
   },
 };
 
-function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch , getbranches}) {
+function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch , getbranches ,formData , setFormData}) {
   const {t} = useTranslation()
 
   const [open1, setOpen1] = useState(false);
@@ -57,7 +57,14 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
   const handleToggleStaff = (member) => {
     setSelected2((prev) => {
       const exists = prev.some((s) => s?.id === member?.id);
-      return exists ? prev.filter((s) => s?.id !== member?.id) : [...prev, member];
+      const updated = exists
+        ? prev.filter((s) => s?.id !== member?.id)
+        : [...prev, member];
+      setFormData?.((prevForm) => ({
+        ...prevForm,
+        stylist_ids: updated.map((s) => s?.id).filter(Boolean),
+      }));
+      return updated;
     });
     setSearchValue2("");
   };
@@ -68,7 +75,13 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
 
   const handleSelectBranch = (branch) => {
     const isAlreadySelected = selected3?.id === branch?.id;
-    setSelected3(isAlreadySelected ? null : branch);
+    const nextBranch = isAlreadySelected ? null : branch;
+    setSelected3(nextBranch);
+    setFormData?.((prev) => ({
+      ...prev,
+      branch_id: nextBranch?.id || '',
+      salon_id: nextBranch?.salon_id || nextBranch?.id || prev.salon_id,
+    }));
     if (!isAlreadySelected) {
       setOpen3(false);
     }
@@ -91,19 +104,39 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
 
   const handleSelectCatalog = (cat) => {
     const isAlreadySelected = selected1?.id === cat?.id;
-    setSelected1(isAlreadySelected ? null : cat);
+    const nextCatalog = isAlreadySelected ? null : cat;
+    setSelected1(nextCatalog);
     setSearchValue1("");
+    setFormData?.((prev) => ({
+      ...prev,
+      catalog_id: nextCatalog?.id || '',
+      category_id: nextCatalog?.category_id || nextCatalog?.classification?.id || '',
+      name_ar: nextCatalog?.name || '',
+      name_en: nextCatalog?.name_en || nextCatalog?.name || '',
+      description_ar: nextCatalog?.description || prev.description_ar,
+      description_en: nextCatalog?.description_en || prev.description_en,
+    }));
     if (!isAlreadySelected) {
       setOpen1(false);
     }
   };
 
-  const [selectedGender, setSelectedGender] = useState(" ");
+  const [selectedGender, setSelectedGender] = useState("men");
   const options = [
     { value: "men", label: "men" },
     { value: "women", label: "women" },
     { value: "children", label: "children" },
   ];
+
+  const handleGenderChange = (value) => {
+    setSelectedGender(value);
+    setFormData?.((prev) => ({
+      ...prev,
+      for_men: value === "men" ? 1 : 0,
+      for_women: value === "women" ? 1 : 0,
+      for_kids: value === "children" ? 1 : 0,
+    }));
+  };
 
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
@@ -117,6 +150,7 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
     }
     setImageFile(file);
     setImagePreview(URL.createObjectURL(file));
+    setFormData?.((prev) => ({ ...prev, image: file }));
   };
 
   const handleRemoveImage = (e) => {
@@ -126,6 +160,7 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
     }
     setImageFile(null);
     setImagePreview(null);
+    setFormData?.((prev) => ({ ...prev, image: null }));
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -165,6 +200,13 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
                 setSearch?.(e.target.value);
                 setOpen1(true);
                 setSelected1(null);
+                setFormData?.((prev) => ({
+                  ...prev,
+                  catalog_id: '',
+                  category_id: '',
+                  name_ar: e.target.value,
+                  name_en: e.target.value,
+                }));
               }}
               className="w-full h-11 p-3 border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
             />
@@ -244,7 +286,7 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
               name="gender"
               value={option.value}
               checked={selectedGender === option.value}
-              onChange={() => setSelectedGender(option.value)}
+              onChange={() => handleGenderChange(option.value)}
               className={inputClassName}
             />
 
@@ -264,15 +306,15 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
         <div className='flex justify-between'>
           <h1 className='text-primary text-sm font-medium'>
             <span>{t('Classification')} :</span>
-            <span>Beard & Grooming </span> 
+            <span>{selected1?.classification?.name || selected1?.classification?.name_en || '-'}</span> 
           </h1>
 
           <h1 className='text-[#697586] text-sm font-medium'>
             <span>{t('Category')} :</span>
-            <span>رجالي </span> 
+            <span>{selected1?.audience_label || selected1?.audience || '-'}</span> 
           </h1>
         </div>
-        <p className='text-[#364152] text-sm font-normal mt-1'>تغذية عميقة بالبخار لتقوية بصيلات الشعر وتنشيط الدورة الدموية.</p>
+        <p className='text-[#364152] text-sm font-normal mt-1'>{selected1?.description || '-'}</p>
       </motion.section>
 
       {/* image */}
@@ -321,6 +363,10 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
         <textarea
           placeholder={t('Enter service description')}
           rows={4}
+          value={formData?.description_ar || ''}
+          onChange={(e) =>
+            setFormData?.((prev) => ({ ...prev, description_ar: e.target.value }))
+          }
           className="border border-[#CDD5DF] rounded-3px w-full min-h-14 p-3 mt-1 text-sm text-[#364152] placeholder:text-[#9AA4B2] outline-none resize-none focus:border-primary transition-colors duration-200"
         />
       </motion.section>
@@ -333,7 +379,11 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
         <div className='flex flex-col gap-1'>
           <h3 className='text-[#364152] text-xs font-normal'>{t('Service price')}</h3>
           <input 
-            type="text" 
+            type="number" 
+            value={formData?.price ?? ''}
+            onChange={(e) =>
+              setFormData?.((prev) => ({ ...prev, price: e.target.value }))
+            }
             className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200' 
             placeholder={t('Service price')}
           />
@@ -342,14 +392,30 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
         <div className='flex flex-col gap-1'>
           <h3 className='text-[#364152] text-xs font-normal'>{t('Service duration (in minutes)')}</h3>
           <input 
-            type="text" 
+            type="number" 
+            value={formData?.duration_minutes ?? ''}
+            onChange={(e) =>
+              setFormData?.((prev) => ({ ...prev, duration_minutes: e.target.value }))
+            }
             className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200'  
             placeholder={t('Service duration (in minutes)')}
           />
         </div>
 
         <div className='flex gap-2 items-center'>
-          <p className='flex items-center'><input type="checkbox" className={inputClassName}/></p>
+          <p className='flex items-center'>
+            <input
+              type="checkbox"
+              checked={Boolean(formData?.is_home_service)}
+              onChange={(e) =>
+                setFormData?.((prev) => ({
+                  ...prev,
+                  is_home_service: e.target.checked ? 1 : 0,
+                }))
+              }
+              className={inputClassName}
+            />
+          </p>
           <h3 className='text-[#364152] text-base font-normal'>{t('It can be served at home')}</h3>
         </div>
       </motion.section>
