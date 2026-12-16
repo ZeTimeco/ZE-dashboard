@@ -333,8 +333,51 @@ export const deleteSeasonalPrice = async(id)=>{
 //salon
 //************************************************* */
 
-export const getSericesSalon = async()=>{
-  const response = await API.get('/provider/beauty-salons/services')
+export const getSericesSalon = async (params = {}) => {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params || {}).filter(
+      ([, value]) => value !== undefined && value !== null && value !== ''
+    )
+  );
+  const response = await API.get('/provider/beauty-salons/services', {
+    params: cleanParams,
+  });
+  return response.data;
+}
+
+export const getcatalog = async (params = {}) => {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params || {}).filter(
+      ([, value]) => value !== undefined && value !== null && value !== ''
+    )
+  );
+  const response = await API.get('/provider/beauty-salons/services/catalog', {
+    params: cleanParams,
+  });
+  return response.data;
+}
+
+export const getteam = async (params = {}) => {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params || {}).filter(
+      ([, value]) => value !== undefined && value !== null && value !== ''
+    )
+  );
+  const response = await API.get('/provider/beauty-salons/team', {
+    params: cleanParams,
+  });
+  return response.data;
+}
+
+export const getEditDetails = async(id)=>{
+  const response = await API.get (`/provider/beauty-salons/services/${id}`)
   return response.data
 }
+
+export const editServices = async(id , formData)=>{
+  const response = await API.post(`/provider/beauty-salons/services/${id}`, formData)
+  return response.data
+}
+
+
 

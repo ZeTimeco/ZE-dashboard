@@ -3,14 +3,36 @@ import { t } from 'i18next'
 import React, { useState } from 'react'
 import EditPage from './Edit/page';
 
-function Card({getSericesSalon}) {
+function Card({getSericesSalon, loading = false}) {
   const [isSelected, setIsSelected] = useState(false);
   const[openEdit , setOpenEdit] = useState(false)
+  const services = getSericesSalon?.services || []
+
+  if (loading && services.length === 0) {
+    return (
+      <main className='grid grid-cols-2 gap-6 mb-4'>
+        <div className='col-span-2 text-center py-8 text-[#697586] text-sm'>
+          {t('Loading...')}
+        </div>
+      </main>
+    )
+  }
+
+  if (!loading && services.length === 0) {
+    return (
+      <main className='grid grid-cols-2 gap-6 mb-4'>
+        <div className='col-span-2 text-center py-8 text-[#697586] text-sm'>
+          {t('No services found')}
+        </div>
+      </main>
+    )
+  }
+
   return (
     <>
 
       <main className='grid grid-cols-2 gap-6 mb-4'>
-        {getSericesSalon?.services?.map((service)=>(
+        {services.map((service)=>(
           <section key={service?.id} className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 flex flex-col gap-2'>
 
             <div className='flex justify-between'>

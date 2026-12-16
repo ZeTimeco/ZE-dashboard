@@ -10,21 +10,26 @@ import { getSericesSalonThunk } from '@/redux/slice/Services/ServicesSlice'
 
 function Beauty_salonsPage() {
   const [openAdd , setOpenAdd] = useState(false)
+  const [filters, setFilters] = useState({
+    category_id: null,
+    audience: '',
+    search: '',
+    salon_id: '',
+  })
 
   const dispatch = useDispatch()
-  const {getSericesSalon} = useSelector((state)=>state.services)
+  const {getSericesSalon, loading} = useSelector((state)=>state.services)
   useEffect(()=>{
-    dispatch(getSericesSalonThunk())
-  },[dispatch])
+    dispatch(getSericesSalonThunk(filters))
+  },[dispatch, filters])
 
-  console.log(getSericesSalon);
   return (
     <MainLayout>
 
       <div className='flex flex-col gap-6'>
         <TitleOfService setOpenAdd={setOpenAdd} />
-        <Filter getSericesSalon={getSericesSalon}/>
-        <Card getSericesSalon={getSericesSalon}/>
+        <Filter getSericesSalon={getSericesSalon} filters={filters} setFilters={setFilters}/>
+        <Card getSericesSalon={getSericesSalon} loading={loading}/>
       </div>
 
 

@@ -1,4 +1,4 @@
-import { AddService, getAllAreas, getAllServices, getCategories, getmodules, getServiceAnalysisById, getServiceById, updateService, deleteService, getStreetServiceById, getFuelPrices, getActiveFuelTypes, deleteFuelPrice, updateServiceSetting, updateServiceSettingStatus, streetAssistantStatus, createFuelPrice, updateFuelPrice, getAllProperties, changeStatusById, deletePropertyItem, getPropertyTypes, getPropertiesCities, getAllDetails, getPropertyCalendar, getRoomTypes, getBedTypes, getRoomAmenty, getBathRoomTypes, getPropertiesAmenities, addBasicInfo, addLocation, addPropertyDetails, addAmenities, getPoliciesApproved, addPricingPolicies, getPricingPolicies, addAvailabilitySeasons, addMedia, addUnits, getAllDetailsById, addSubmitForReview, getBasicInfo, UpdateBasicInfo, getLocation, getUnits, getPropertyDetails, deleteRoom, deleteBathroom, getMedia, deleteVideo, getAvailabilitySeasons, deleteSeasonalPrice, getSericesSalon } from "@/redux/api/Services/ServicesApi";
+import { AddService, getAllAreas, getAllServices, getCategories, getmodules, getServiceAnalysisById, getServiceById, updateService, deleteService, getStreetServiceById, getFuelPrices, getActiveFuelTypes, deleteFuelPrice, updateServiceSetting, updateServiceSettingStatus, streetAssistantStatus, createFuelPrice, updateFuelPrice, getAllProperties, changeStatusById, deletePropertyItem, getPropertyTypes, getPropertiesCities, getAllDetails, getPropertyCalendar, getRoomTypes, getBedTypes, getRoomAmenty, getBathRoomTypes, getPropertiesAmenities, addBasicInfo, addLocation, addPropertyDetails, addAmenities, getPoliciesApproved, addPricingPolicies, getPricingPolicies, addAvailabilitySeasons, addMedia, addUnits, getAllDetailsById, addSubmitForReview, getBasicInfo, UpdateBasicInfo, getLocation, getUnits, getPropertyDetails, deleteRoom, deleteBathroom, getMedia, deleteVideo, getAvailabilitySeasons, deleteSeasonalPrice, getSericesSalon, getcatalog, getteam, getEditDetails, editServices } from "@/redux/api/Services/ServicesApi";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 //Home-Car-****************************************************
@@ -650,10 +650,10 @@ export const deleteSeasonalPriceThunk = createAsyncThunk('services/deleteSeasona
 //************************************************* */
 
 export const getSericesSalonThunk = createAsyncThunk(
-  'request/getSericesSalon',
-  async (_ , { rejectWithValue }) => {
+  'services/getSericesSalon',
+  async (params = {}, { rejectWithValue }) => {
     try {
-      const response = await getSericesSalon();
+      const response = await getSericesSalon(params);
       return response.data;
     } catch (error) {
       return rejectWithValue(
@@ -663,9 +663,51 @@ export const getSericesSalonThunk = createAsyncThunk(
   }
 );
 
+export const getcatalogThunk = createAsyncThunk(
+  'services/getcatalog',
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const response = await getcatalog(params);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
+export const getteamThunk = createAsyncThunk(
+  'services/getteam',
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const response = await getteam(params);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
+export const getEditDetailsThunk = createAsyncThunk('services/getEditDetails',
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await getEditDetails(id);
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
+export const editServicesThunk = createAsyncThunk('service/editServices' ,
+  async({id, formData} , {rejectWithValue})=>{
+    try{
+      const response = await editServices(id, formData)
+      return response
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
 
 
@@ -731,6 +773,9 @@ const initialState = {
     getAvailabilitySeasons:null,
 
     getSericesSalon:null,
+    getcatalog:[],
+    getteam:[],
+    getEditDetails:null,
   };
 
 const servicesSlice = createSlice({
@@ -1511,6 +1556,57 @@ const servicesSlice = createSlice({
         state.getSericesSalon = action.payload;
       })
       .addCase(getSericesSalonThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getcatalogThunk
+      .addCase(getcatalogThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getcatalogThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getcatalog = action.payload;
+      })
+      .addCase(getcatalogThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getteamThunk
+      .addCase(getteamThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getteamThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getteam = action.payload;
+      })
+      .addCase(getteamThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getEditDetailsThunk
+      .addCase(getEditDetailsThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getEditDetailsThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getEditDetails = action.payload;
+      })
+      .addCase(getEditDetailsThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //editServicesThunk
+      .addCase(editServicesThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(editServicesThunk.fulfilled, (state, action) => {
+        state.loading = false;
+      })
+      .addCase(editServicesThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

@@ -37,26 +37,30 @@ const dropdownVariants = {
   },
 };
 
-function Content() {
+function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch}) {
   const {t} = useTranslation()
 
   const [open1, setOpen1] = useState(false);
   const [selected1, setSelected1] = useState(null);
   const [searchValue1, setSearchValue1] = useState("");
   const dropdownRef1 = useRef(null);
-  const optionCustomer = ["1", "2"];
-  const filteredOptions = optionCustomer.filter((opt) =>
-    opt.toLowerCase().includes(searchValue1.toLowerCase())
-  );
+
 
   const [open2, setOpen2] = useState(false);
-  const [selected2, setSelected2] = useState(null);
+  const [selected2, setSelected2] = useState([]);
   const [searchValue2, setSearchValue2] = useState("");
   const dropdownRef2 = useRef(null);
-  const optionCustomer2 = ["1", "2"];
-  const filteredOptions2 = optionCustomer2.filter((opt) =>
-    opt.toLowerCase().includes(searchValue2.toLowerCase())
-  );
+  const teamList = Array.isArray(getteam)
+    ? getteam
+    : getteam?.team || getteam?.stylists || getteam?.members || getteam?.data || [];
+
+  const handleToggleStaff = (member) => {
+    setSelected2((prev) => {
+      const exists = prev.some((s) => s?.id === member?.id);
+      return exists ? prev.filter((s) => s?.id !== member?.id) : [...prev, member];
+    });
+    setSearchValue2("");
+  };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -64,13 +68,31 @@ function Content() {
       if (dropdownRef2.current && !dropdownRef2.current.contains(event.target)) { setOpen2(false); }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
+    const handleSelectCatalog = (cat) => {
+    const isAlreadySelected = selected1?.id === cat?.id;
+    setSelected1(isAlreadySelected ? null : cat);
+    setSearchValue1("");
+    if (!isAlreadySelected) {
+      setOpen1(false);
+    }
+  };
+
+  return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
   const inputClassName = "w-4 h-4 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative transition-colors duration-150 checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
   const inputClassName2 = "w-5 h-5 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative transition-colors duration-150 checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
+
+  const handleSelectCatalog = (cat) => {
+    const isAlreadySelected = selected1?.id === cat?.id;
+    setSelected1(isAlreadySelected ? null : cat);
+    setSearchValue1("");
+    if (!isAlreadySelected) {
+      setOpen1(false);
+    }
+  };
 
   return (
     <motion.main
@@ -90,10 +112,11 @@ function Content() {
             <input
               type="text"
               placeholder={t("Service name")}
-              value={searchValue1 || selected1 || ""}
+              value={searchValue1 || selected1?.name || ""}
               onClick={() => setOpen1(true)}
               onChange={(e) => {
                 setSearchValue1(e.target.value);
+                setSearch?.(e.target.value);
                 setOpen1(true);
                 setSelected1(null);
               }}
@@ -114,33 +137,42 @@ function Content() {
 
           <AnimatePresence>
             {open1 && (
-              <motion.ul
-                variants={dropdownVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                className="absolute top-full left-0 w-full bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto mt-1"
-              >
-                {filteredOptions.length > 0 ? (
-                  filteredOptions.map((opt) => (
-                    <li
-                      key={opt}
-                      onClick={() => {
-                        setSelected1(opt);
-                        setSearchValue1("");
-                        setOpen1(false);
-                      }}
-                      className="p-3 hover:bg-[#F5F5F5] cursor-pointer transition-colors duration-150"
-                    >
-                      {opt}
-                    </li>
-                  ))
-                ) : (
-                  <li className="p-3 text-gray-400">
-                    No results found
-                  </li>
-                )}
-              </motion.ul>
+              <main className='border border-[#CDD5DF] border-t-0 h-50 overflow-y-auto'>
+                <section className='px-4 py-2'>
+                  <input
+                    type="text"
+                    placeholder={t("Search")}
+                    value={search}
+                    onChange={(e) => setSearch?.(e.target.value)}
+                    className="w-full h-10 px-3 text-sm border border-[#C8C8C8] rounded-3px outline-none focus:border-primary text-[#364152] placeholder:text-[#9A9A9A]"
+                  />
+                  {getcatalog?.catalog?.map((cat) => {
+                    const isSelected = selected1?.id === cat?.id;
+                    return (
+                      <main key={cat?.id}>
+                        <div
+                          onClick={() => handleSelectCatalog(cat)}
+                          className='flex justify-between mt-3 cursor-pointer'
+                        >
+                          <div className='font-medium'>
+                            <p className='text-[#364152] text-sm'>{cat?.name}</p>
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            readOnly
+                            className={inputClassName2}
+                          />
+                        </div>
+                        <hr className="border-px border-[#CDD5DF] my-2" />
+                      </main>
+                    );
+                  })}
+                  
+                </section>
+                
+              
+              </main>
             )}
           </AnimatePresence>
         </div>
@@ -229,12 +261,12 @@ function Content() {
           <input
             type="text"
             placeholder={t("Staff selection")}
-            value={searchValue2 || selected2 || ""}
+            value={searchValue2 || (selected2.length > 0 ? selected2.map((s) => s?.name).join('، ') : "")}
             onClick={() => setOpen2(true)}
             onChange={(e) => {
               setSearchValue2(e.target.value);
+              setTeamSearch?.(e.target.value);
               setOpen2(true);
-              setSelected2(null);
             }}
             className="w-full h-11 p-3 border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
           />
@@ -253,66 +285,60 @@ function Content() {
 
         <AnimatePresence>
           {open2 && (
-            <motion.ul
-              variants={dropdownVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="absolute top-full left-0 w-full bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto mt-1"
-            >
-              {filteredOptions2.length > 0 ? (
-                filteredOptions2.map((opt) => (
-                  <li
-                    key={opt}
-                    onClick={() => {
-                      setSelected2(opt);
-                      setSearchValue2("");
-                      setOpen2(false);
-                    }}
-                    className="p-3 hover:bg-[#F5F5F5] cursor-pointer transition-colors duration-150"
-                  >
-                    {opt}
-                  </li>
-                ))
-              ) : (
-                <li className="p-3 text-gray-400">
-                  No results found
-                </li>
-              )}
-            </motion.ul>
+            <main className='border border-[#CDD5DF] border-t-0 h-50 overflow-y-auto'>
+              <section className='px-4 py-2'>
+                <input 
+                  type="text" 
+                  value={teamSearch}
+                  onChange={(e) => setTeamSearch?.(e.target.value)}
+                  className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200' 
+                  placeholder={t('Search')}
+                />
+
+                <header className='flex justify-between mt-2'>
+                  <h1 className='text-[#364152] text-sm font-medium'>{t('Selected staff')}</h1>
+                  {selected2.length > 0 && (
+                    <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full transition-transform duration-150 hover:scale-105'>
+                      تم الاختيار ({selected2.length})
+                    </p>
+                  )}
+                </header>
+
+                {teamList.map((member) => {
+                  const isSelected = selected2.some((s) => s?.id === member?.id);
+                  return (
+                    <div key={member?.id}>
+                      <div
+                        onClick={() => handleToggleStaff(member)}
+                        className='flex justify-between mt-2 rounded-3px p-1.5 -mx-1.5 hover:bg-gray-50 transition-colors duration-150 cursor-pointer'
+                      >
+                        <div className='text-sm'>
+                          <h1 className='text-[#364152] font-medium'>{member?.name}</h1>
+                          <h3 className='text-primary font-normal'>{member?.title || member?.role}</h3>
+                        </div>
+
+                        <div className='flex items-center'>
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            readOnly
+                            className={inputClassName2}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="border border-[#E3E8EF] my-2" />
+                    </div>
+                  );
+                })}
+              </section> 
+                
+            </main>
           )}
         </AnimatePresence>
       </motion.div>
 
-      {/* Selected staff */}
-      <motion.section
-        variants={sectionVariants}
-        className='border border-[#C8C8C8] p-3 rounded-3px transition-shadow duration-200 hover:shadow-xs'
-      >
-        <input 
-          type="text" 
-          className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200' 
-          placeholder={t('Search')}
-        />
-
-        <header className='flex justify-between mt-2'>
-          <h1 className='text-[#364152] text-sm font-medium'>{t('Selected staff')}</h1>
-          <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full transition-transform duration-150 hover:scale-105'>تم الاختيار</p>
-        </header>
-
-        <div className='flex justify-between mt-2 rounded-3px p-1.5 -mx-1.5 hover:bg-gray-50 transition-colors duration-150'>
-          <div className='text-sm'>
-            <h1 className='text-[#364152] font-medium'>سارة السيد</h1>
-            <h3 className='text-primary font-normal'>كبيرة مصففي الشعر</h3>
-          </div>
-
-          <div className='flex items-center'>
-            <input type="checkbox" className={inputClassName2}/>
-          </div>
-        </div>
-
-        <div className="border border-[#E3E8EF] my-2" />
-      </motion.section>
+    
     </motion.main>
   )
 }
