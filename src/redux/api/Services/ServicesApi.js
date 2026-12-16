@@ -379,5 +379,11 @@ export const editServices = async(id , formData)=>{
   return response.data
 }
 
+export const getbranches = async()=>{
+  const response = await API.get(`/provider/beauty-salons/branches`)
+  return response.data
+}
+
+
 
 

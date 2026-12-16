@@ -37,7 +37,7 @@ const dropdownVariants = {
   },
 };
 
-function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch}) {
+function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch , getbranches}) {
   const {t} = useTranslation()
 
   const [open1, setOpen1] = useState(false);
@@ -62,22 +62,26 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
     setSearchValue2("");
   };
 
+  const [open3, setOpen3] = useState(false);
+  const [selected3, setSelected3] = useState(null);
+  const dropdownRef3 = useRef(null);
+
+  const handleSelectBranch = (branch) => {
+    const isAlreadySelected = selected3?.id === branch?.id;
+    setSelected3(isAlreadySelected ? null : branch);
+    if (!isAlreadySelected) {
+      setOpen3(false);
+    }
+  };
+
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef1.current && !dropdownRef1.current.contains(event.target)) { setOpen1(false); }
       if (dropdownRef2.current && !dropdownRef2.current.contains(event.target)) { setOpen2(false); }
+      if (dropdownRef3.current && !dropdownRef3.current.contains(event.target)) { setOpen3(false); }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    const handleSelectCatalog = (cat) => {
-    const isAlreadySelected = selected1?.id === cat?.id;
-    setSelected1(isAlreadySelected ? null : cat);
-    setSearchValue1("");
-    if (!isAlreadySelected) {
-      setOpen1(false);
-    }
-  };
-
-  return () => {
+    return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
@@ -93,6 +97,48 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
       setOpen1(false);
     }
   };
+
+  const [selectedGender, setSelectedGender] = useState(" ");
+  const options = [
+    { value: "men", label: "men" },
+    { value: "women", label: "women" },
+    { value: "children", label: "children" },
+  ];
+
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleRemoveImage = (e) => {
+    e.stopPropagation();
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImageFile(null);
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
 
   return (
     <motion.main
@@ -181,7 +227,36 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
         </p>
       </motion.section>
 
-      {/* Classification & Category */}
+      {/* gender */}
+      <section className="grid grid-cols-3 gap-4">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className={`flex gap-2 border rounded-3px h-10 items-center px-3 cursor-pointer transition-all
+              ${
+                selectedGender === option.value
+                  ? "border-primary bg-primary/10"
+                  : "border-[#CDD5DF] bg-white"
+              }`}
+          >
+            <input
+              type="radio"
+              name="gender"
+              value={option.value}
+              checked={selectedGender === option.value}
+              onChange={() => setSelectedGender(option.value)}
+              className={inputClassName}
+            />
+
+            <h1 className="text-[#364152] text-base font-normal">
+              {t(option.label)}
+            </h1>
+          </label>
+        ))}
+      </section>
+
+
+      {/* Classification & Category  note*/}
       <motion.section
         variants={sectionVariants}
         className='border border-primary bg-[#FDF7E8] p-2 rounded-3px transition-all duration-200 hover:shadow-sm'
@@ -203,12 +278,40 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
       {/* image */}
       <motion.section variants={sectionVariants}>
         <h1 className='text-[#364152] text-base font-medium'>{t('Service image')}</h1>
-        <div className='w-full h-50 mt-2 overflow-hidden rounded-3px'>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleImageChange}
+          className="hidden"
+        />
+        <div
+          onClick={() => fileInputRef.current?.click()}
+          className='group relative w-full h-50 mt-2 overflow-hidden rounded-3px cursor-pointer border border-[#CDD5DF] hover:border-primary transition-colors duration-200'
+        >
+          {imagePreview && (
+            <button
+              type="button"
+              onClick={handleRemoveImage}
+              className="absolute top-2 end-2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-red-50 text-[#D92D20] border border-[#F97066]/40 flex items-center justify-center shadow-xs cursor-pointer transition-colors duration-200"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              </svg>
+            </button>
+          )}
           <img
-            src="/images/imge background.png"
+            src={imagePreview || "/images/imge background.png"}
             alt=""
-            className='w-full h-full object-cover transition-transform duration-300 ease-out hover:scale-[1.02]'
+            className='w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]'
           />
+          <div className='absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center'>
+            <span className='bg-white/90 text-[#364152] text-sm font-medium px-4 py-2 rounded-3px'>
+              {t('Upload image')}
+            </span>
+          </div>
         </div>
       </motion.section>
 
@@ -252,7 +355,7 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
       </motion.section>
 
       {/* Staff selection */}
-      <motion.div variants={sectionVariants} ref={dropdownRef2} className="relative">
+      <motion.section variants={sectionVariants} ref={dropdownRef2} className="relative">
         <label className="text-[#28292A] text-sm font-medium block mb-2">
           {t("Staff selection")}
         </label>
@@ -336,7 +439,76 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
             </main>
           )}
         </AnimatePresence>
-      </motion.div>
+      </motion.section>
+
+      {/* Selecting the branch */}
+      <section className='bg-[#F1F1F1] p-3 rounded-3px'>
+        <header className='flex gap-2'>
+          <p><img src="/images/icons/true_green_box.svg" alt="" className='w-5 h-5'/></p>
+          <p className='text-[#364152] text-sm font-medium'>{t('Providing the service at a single branch')}</p>
+        </header>
+
+        <div ref={dropdownRef3} className="relative mt-3">
+          <label className="text-[#28292A] text-sm font-medium block mb-2">
+            {t("Selecting the branch")} *
+          </label>
+
+          <div className="relative flex items-center">
+            <input
+              type="text"
+              readOnly
+              placeholder={t("Select branch")}
+              value={selected3?.name || ""}
+              onClick={() => setOpen3((prev) => !prev)}
+              className="w-full h-11 p-3 bg-white border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none cursor-pointer transition-colors duration-200"
+            />
+
+            <span
+              onClick={() => setOpen3((prev) => !prev)}
+              className="absolute left-3 cursor-pointer transition-transform duration-200"
+            >
+              {open3 ? (
+                <img src="/images/icons/ArrowUp.svg" alt="up" />
+              ) : (
+                <img src="/images/icons/ArrowDown.svg" alt="down" />
+              )}
+            </span>
+          </div>
+
+          <AnimatePresence>
+            {open3 && (
+              <main className='border border-[#CDD5DF] border-t-0 bg-white h-30 overflow-y-auto'>
+                <section className='px-4 py-2'>
+                  {getbranches?.branches?.map((branch) => {
+                    const isSelected = selected3?.id === branch?.id;
+                    return (
+                      <main key={branch?.id}>
+                        <div
+                          onClick={() => handleSelectBranch(branch)}
+                          className='flex justify-between mt-3 cursor-pointer'
+                        >
+                          <div className='font-medium'>
+                            <p className='text-[#364152] text-sm'>{branch?.name}</p>
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            readOnly
+                            className={inputClassName2}
+                          />
+                        </div>
+                        <hr className="border-px border-[#CDD5DF] my-2" />
+                      </main>
+                    );
+                  })}
+                </section>
+              </main>
+            )}
+          </AnimatePresence>
+        </div>
+
+      </section>
+
 
     
     </motion.main>

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content'
 import { useDispatch, useSelector } from 'react-redux'
-import { getcatalogThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
+import { getbranchesThunk, getcatalogThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
 
 function EditPage({open , setOpen}) {
   const {t} = useTranslation()
@@ -14,7 +14,7 @@ function EditPage({open , setOpen}) {
   const [search, setSearch] = useState('')
   const [teamSearch, setTeamSearch] = useState('')
   const dispatch = useDispatch()
-  const {getcatalog, getteam} = useSelector((state)=>state.services)
+  const {getcatalog, getteam, getbranches} = useSelector((state)=>state.services)
   useEffect(()=>{
     const timer = setTimeout(() => {
       dispatch(getcatalogThunk({ search }))
@@ -28,6 +28,10 @@ function EditPage({open , setOpen}) {
     }, 300)
     return () => clearTimeout(timer)
   },[dispatch, teamSearch])
+
+  useEffect(()=>{
+    dispatch(getbranchesThunk())
+  },[dispatch])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -73,6 +77,7 @@ function EditPage({open , setOpen}) {
             getteam={getteam}
             teamSearch={teamSearch}
             setTeamSearch={setTeamSearch}
+            getbranches={getbranches}
           />
         </div>
 
