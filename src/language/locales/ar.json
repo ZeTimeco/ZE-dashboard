@@ -2018,9 +2018,31 @@
   "Setting up and modifying the commercial profile, branches, and the appointment of managers":"إعداد وتعديل الملف التجاري، الفروع، وتعيين المدراء",
   "Establishment branches":"فروع المنشأة",
   "Commercial Profile":"الملف التجاري",
+  "Active branches":"الفروع النشطة",
+  "of origin":"من أصل",
+  "Branches included in the plan":"فروع مسموحة بالباقة",
+  "Adding a new branch":"إضافة فرع جديد",
+  "Branch Manager":"المدير المسؤول عن الفرع",
+  "The branch manager has the authority to organize shifts, manage the waiting list, and oversee full daily operations.":"يمتلك مدير الفرع صلاحية تنظيم المناوبات، إدارة قائمة الانتظار، والإشراف اليومي الكامل.",
+  "Set as active":"تعيين كنشط",
+  "The branch is active.":"الفرع نشط",
+  "Edit Branch":"تعديل الفرع",
+  "Adding a new salon branch":"إضافة فرع صالون جديد",
+  "Registering a new operational branch location and appointing a branch manager":"تسجيل موقع فرع تشغيلي جديد وتعيين مدير للفرع",
+  "Branch Name":"اسم الفرع",
+  "Enter the branch name":"اكتب اسم الفرع",
+  "Street Address and City":"العنوان الحي والمدينة",
+  "Write the title":"اكتب العنوان",
+  "Selected Services":"الخدمات المختارة",
+  "Selection made":"تم الاختيار",
+  "Service Type":"نوع الخدمة",
   
 
 
 
-  "":""
+  "" :""
+  
+
+
+
 }

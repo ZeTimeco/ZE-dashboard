@@ -2019,13 +2019,37 @@
   "Setting up and modifying the commercial profile, branches, and the appointment of managers":"Setting up and modifying the commercial profile, branches, and the appointment of managers",
   "Establishment branches":"Establishment branches",
   "Commercial Profile":"Commercial Profile",
+  "Active branches":"Active branches",
+  "of origin":"of origin",
+  "Branches included in the plan":"Branches included in the plan",
+  "Adding a new branch":"Adding a new branch",
+  "Branch Manager":"Branch Manager",
+  "The branch manager has the authority to organize shifts, manage the waiting list, and oversee full daily operations.":"The branch manager has the authority to organize shifts, manage the waiting list, and oversee full daily operations.",
+  "Set as active":"Set as active",
+  "The branch is active.":"The branch is active.",
+  "Edit Branch":"Edit Branch",
+  "Adding a new salon branch":"Adding a new salon branch",
+  "Registering a new operational branch location and appointing a branch manager":"Registering a new operational branch location and appointing a branch manager",
+  "Branch Name":"Branch Name",
+  "Enter the branch name":"Enter the branch name",
+  "Street Address and City":"Street Address and City",
+  "Write the title":"Write the title",
+  "Selected Services":"Selected Services",
+  "Selection made":"Selection made",
+  "Service Type":"Service Type",
   
 
 
 
 
-
-
-  
   "":""
+  
+  
+
+
+
+
+
+
+  
 }
