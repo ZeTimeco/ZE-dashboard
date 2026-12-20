@@ -38,6 +38,19 @@ function AddPage({open , setOpen}) {
 
         <div className='px-6'>
           <Content/>
+
+          {/* btn */}
+          <section className='flex gap-4 w-full my-4 '>
+            <button className='w-full h-14 bg-primary text-white text-base font-medium rounded-3px hover:opacity-90 transition-opacity cursor-pointer'>
+              {t('Confirm project creation')}
+            </button>
+
+            <button onClick={()=>setOpen(false)} className='w-full h-14  border border-[#697586] text-[#697586] text-base font-medium rounded-3px hover:opacity-90 transition-opacity cursor-pointer'>
+              {t('cancel')}
+            </button>
+            
+          </section>
+
         </div>
       </Dialog>
     </>

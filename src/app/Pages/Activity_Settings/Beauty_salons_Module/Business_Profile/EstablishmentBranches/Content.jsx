@@ -1,7 +1,9 @@
 'use client'
 import { AnimatePresence , motion} from 'framer-motion';
+import { useRouter } from 'next/navigation';
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import EditPage from './Edit/page';
 
 
 
@@ -31,6 +33,7 @@ function Content() {
   const inputClassName2 = "w-5 h-5 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative transition-colors duration-150 checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
 
   const [variable, setVariable] = useState(0)
+  const [openEdit , setOpenEdit] = useState(false)
   return (
     <>
       <main className='flex flex-col gap-4 my-6'>
@@ -197,16 +200,20 @@ function Content() {
               <button className='border border-[#4B9A5E] bg-[#E7FFED] text-[#4B9A5E] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Delivery fees')}</button>
             </div>
             <div>
-              <button className='flex gap-2 cursor-pointer'>
+              <button
+                onClick={()=>setOpenEdit(true)}              
+                className='flex gap-2 cursor-pointer' >
                 <span><img src="/images/icons/EditYellow.svg" alt="" /></span>
                 <h4 className='text-primary text-base font-medium'>{t('Edit Branch')}</h4>
               </button>
-
             </div>
           </section>
 
         </article>
       </main>
+
+
+      <EditPage open={openEdit} setOpen={setOpenEdit}/>
     </>
   )
 }
