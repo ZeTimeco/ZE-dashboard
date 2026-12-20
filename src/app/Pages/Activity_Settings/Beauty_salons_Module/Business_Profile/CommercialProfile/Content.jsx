@@ -4,6 +4,7 @@ import UploadImages from './UploadImages'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence } from 'framer-motion'
 import { countryCodes } from '@/data/countryCodes'
+import Map from './Map'
 
 function Content() {
   const { t, i18n } = useTranslation()
@@ -26,6 +27,9 @@ function Content() {
   }, []);
 
   const [phone, setPhone] = useState('')
+  const [mapOpen, setMapOpen] = useState(false)
+  const [address, setAddress] = useState('')
+  const [locationCoords, setLocationCoords] = useState(null)
   const [countryCode, setCountryCode] = useState('+966')
   const [openCountry, setOpenCountry] = useState(false)
   const [searchCountry, setSearchCountry] = useState('')
@@ -335,11 +339,16 @@ function Content() {
           {t("Address and Street")} *
         </label>
 
-        <div className="relative">
+        <div
+          onClick={() => setMapOpen(true)}
+          className="relative cursor-pointer"
+        >
           <input
             type="text"
+            readOnly
+            value={address}
             placeholder={t("Address and Street")}
-            className="w-full h-11 pe-10 ps-3 border border-[#CDD5DF] text-sm text-[#7d8d84] rounded-3px outline-none"
+            className="w-full h-11 pe-10 ps-3 border border-[#CDD5DF] text-sm text-[#364152] placeholder:text-[#7d8d84] rounded-3px outline-none cursor-pointer"
           />
 
           <img
@@ -349,6 +358,18 @@ function Content() {
           />
         </div>
       </section>
+
+      <Map
+        open={mapOpen}
+        setOpen={setMapOpen}
+        initialLocation={
+          locationCoords ? { ...locationCoords, address } : { address }
+        }
+        onSelectLocation={({ lat, lng, address: selectedAddr }) => {
+          setLocationCoords({ lat, lng })
+          setAddress(selectedAddr)
+        }}
+      />
 
       {/* General overview of the organization */}
       <section className="w-full col-span-2 ">
