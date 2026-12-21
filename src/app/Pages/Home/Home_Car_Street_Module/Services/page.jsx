@@ -34,8 +34,23 @@ function ServicesPage() {
   const router = useRouter()
 
   useEffect(() => {
-    const userData = JSON.parse(localStorage.getItem('user'))
-    setCurrentModuleKey(userData?.current_module_key ?? null)
+    const syncUser = () => {
+      try {
+        const userData = JSON.parse(localStorage.getItem('user'))
+        setCurrentModuleKey(userData?.current_module_key ?? null)
+      } catch (e) {
+        console.error('Error parsing user data:', e)
+      }
+    }
+
+    syncUser()
+    window.addEventListener('user_updated', syncUser)
+    window.addEventListener('storage', syncUser)
+
+    return () => {
+      window.removeEventListener('user_updated', syncUser)
+      window.removeEventListener('storage', syncUser)
+    }
   }, [])
 
   return (

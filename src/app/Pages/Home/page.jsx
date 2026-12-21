@@ -40,7 +40,7 @@ function HomePage() {
     let content ;
 
     if (current_module_key === 'home_services' || current_module_key === 'car_services' || current_module_key === 'street_assistant') {
-      content = <Home_Car_Street_Module />
+      content = <Home_Car_Street_Module key={current_module_key} />
     } else if (current_module_key === 'property_rental') {
       content = <Property_Module />
     }else if (current_module_key === 'queue'){

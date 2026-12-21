@@ -1,8 +1,34 @@
+'use client'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
+import Cards from './Cards'
 
 function CRMpage() {
+  const {t} = useTranslation()
   return (
-    <div>CRMpage</div>
+    <>
+
+    <header>
+      <h1 className='text-[#364152] text-lg font-medium'>{t('Customer Relationship Management and Aesthetic Records')}</h1>
+      <h4 className='text-[#4B5565] text-base font-normal'>تفضيلات العميلات، سجل الحساسية الطبية، ومجموع الإنفاق</h4>
+    </header>
+
+    {/* search */}
+    <section className='my-8 relative'>
+      <div className='absolute right-3  top-1/2 -translate-y-1/2'>
+        <img src="/images/icons/search.svg" alt="" className='w-4 h-4'/>
+      </div>
+      
+      <input 
+        type="text"  
+        className='border border-[#C8C8C8] rounded-3px h-11 w-[50%] pr-8 outline-0' 
+        placeholder={t('Search by transaction name or mobile number ...')}
+      />
+    </section>
+
+    {/*  */}
+      <Cards />
+    </>
   )
 }
 
