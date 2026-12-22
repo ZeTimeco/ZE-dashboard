@@ -9,8 +9,8 @@ function Staff_and_ShiftPage() {
   return (
     <>
       <h6 className='text-[#4B5565] text-lg font-normal'>{t('Working hours, shifts, field duty')}(5 {t('employees')})</h6>
-      
-      <Filter/>
+
+      <Filter />
       <Cards />
       
     </>

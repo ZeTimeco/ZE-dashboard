@@ -69,9 +69,9 @@ function Cards() {
 
           <section className="flex items-center gap-1.5 w-full mt-4" dir="rtl">
             {/* Active */}
-            <button className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D4AF37] bg-[#FFFCF3] text-primary text-sm whitespace-nowrap cursor-pointer">
+            <div className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D4AF37] bg-[#FFFCF3] text-primary text-sm whitespace-nowrap cursor-pointe">
               {t('Inside the salon only')}
-            </button>
+            </div>
 
             {/* Edit File */}
             <button className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
