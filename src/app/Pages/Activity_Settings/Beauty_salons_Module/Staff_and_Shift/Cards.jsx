@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
+import Transfer from './Dialog/Transfer';
 
 function Cards() {
   const {t} = useTranslation()
@@ -15,6 +16,9 @@ function Cards() {
     "Thursday",
     "Friday",
   ];
+
+  const [openTransfer , setOpenTransfer] = useState(false)
+
   return (
     <>
       <main className='grid grid-cols-2 gap-4'>
@@ -86,7 +90,7 @@ function Cards() {
             </button>
 
             {/* Transfer */}
-            <button className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
+            <button onClick={()=>setOpenTransfer(true)} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
               <img src="/images/icons/rotate.svg" alt="" className="w-4 h-4" />
               {t('transfer')}
             </button>
@@ -94,6 +98,9 @@ function Cards() {
         </article>
         
       </main>
+
+
+      <Transfer open={openTransfer} setOpen={setOpenTransfer} />
       
     </>
   )

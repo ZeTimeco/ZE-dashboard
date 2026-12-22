@@ -2052,6 +2052,11 @@
   "Trade name of the establishment":"الاسم التجاري للمنشأة",
   "VAT Number":"الرقم الضريبي (VAT)",
   "Classification and type of activity":"تصنيف ونوع النشاط",
+  "Choose service":"اختيار الخدمة",
+  "services":"خدمات",
+  "Thai massage":"مساج تايلاندي",
+  "Beard shave":"حلاقة لحية",
+  "Moroccan bath":"حمام مغربي",
   "Official Email":"البريد الإلكتروني الرسمي",
   "The City":"المدينة",
   "General overview of the organization":"نبذة تعريفية عامة عن المنشأة",
@@ -2080,6 +2085,21 @@
   "My evening":"مسائي",
   "Split shift":"دوام مجزا",
   "Full-time":"دوام كامل",
+  "Adding a new team member":"اضافة عضو جديد للفريق",
+  "Employee Transfer":"نقل الموظف",
+  "Choose the active work branch":"اختيار فرع العمل النشط",
+  "Cancel":"إلغاء",
+  "Register a hairstylist, barber, or beauty specialist for your salon":"تسجيل مصفف شعر، حلاق، أو أخصائية تجميل لصالونك",
+  "Selecting a profile picture":"اختيار الصورة الشخصية",
+  "Full Name":"الاسم بالكامل",
+  "Job Title and Specialization":"المسمى الوظيفي والتخصص",
+  "The designated branch":"الفرع المخصص",
+  "Language Selection":"اختيار اللغة",
+  "Qualified for VIP at-home beauty appointments":"مؤهل للخروج في مواعيد التجميل المنزلية VIP",
+  "Enabling the provision of home-based services":"إتاحة تقديم الخدمات المنزلية",
+  "Employee Registration":"تسجيل موظف",
+  
+
   
   
 
