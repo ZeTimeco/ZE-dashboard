@@ -60,8 +60,7 @@ function Day_Time() {
   const [selectedDays, setSelectedDays] = useState([])
   const [allDays, setAllDays] = useState(false)
   const [allTime, setAllTime] = useState(false)
-  const [fromTime, setFromTime] = useState(null)
-  const [toTime, setToTime] = useState(null)
+  const [timeSlots, setTimeSlots] = useState([{ id: 1, from: null, to: null }])
   const [savedPeriods, setSavedPeriods] = useState({})
 
   const handleAllDays = (checked) => {
@@ -80,22 +79,53 @@ function Day_Time() {
   const handleAllTime = (checked) => {
     setAllTime(checked)
     if (checked) {
-      setFromTime(allDayFrom())
-      setToTime(allDayTo())
+      setTimeSlots([{ id: Date.now(), from: allDayFrom(), to: allDayTo() }])
+    } else {
+      setTimeSlots([{ id: Date.now(), from: null, to: null }])
     }
   }
 
+  const addTimeSlotRow = () => {
+    setAllTime(false)
+    setTimeSlots((prev) => [...prev, { id: Date.now() + Math.random(), from: null, to: null }])
+  }
+
+  const removeTimeSlotRow = (slotId) => {
+    setTimeSlots((prev) => (prev.length > 1 ? prev.filter((s) => s.id !== slotId) : prev))
+  }
+
+  const updateTimeSlot = (slotId, field, value) => {
+    setAllTime(false)
+    setTimeSlots((prev) =>
+      prev.map((slot) => (slot.id === slotId ? { ...slot, [field]: value } : slot))
+    )
+  }
+
   const addPeriod = () => {
-    if (!fromTime || !toTime || selectedDays.length === 0) return
+    const validSlots = timeSlots.filter((slot) => slot.from && slot.to)
+    if (validSlots.length === 0 || selectedDays.length === 0) return
+
     setSavedPeriods((prev) => {
       const next = { ...prev }
       selectedDays.forEach((dayId) => {
         const list = next[dayId] ? [...next[dayId]] : []
-        list.push({ id: Date.now() + Math.random(), from: fromTime, to: toTime })
+        validSlots.forEach((slot) => {
+          const isDuplicate = list.some(
+            (item) =>
+              item.from.format('HH:mm') === slot.from.format('HH:mm') &&
+              item.to.format('HH:mm') === slot.to.format('HH:mm')
+          )
+          if (!isDuplicate) {
+            list.push({ id: Date.now() + Math.random(), from: slot.from, to: slot.to })
+          }
+        })
         next[dayId] = list
       })
       return next
     })
+
+    setTimeSlots([{ id: Date.now(), from: null, to: null }])
+    setAllTime(false)
   }
 
   const removePeriod = (dayId, periodId) => {
@@ -162,29 +192,46 @@ function Day_Time() {
               />
             </label>
           </div>
-          <div className="grid grid-cols-2 gap-4 w-full">
-            <div className="flex items-center gap-2 w-full">
-              <span className="shrink-0 text-sm text-[#697586]">{t('From')}</span>
-              <TimeField
-                value={fromTime}
-                locale={locale}
-                onChange={(value) => {
-                  setFromTime(value)
-                  setAllTime(false)
-                }}
-              />
-            </div>
-            <div className="flex items-center gap-2 w-full">
-              <span className="shrink-0 text-sm text-[#697586]">{t('To')}</span>
-              <TimeField
-                value={toTime}
-                locale={locale}
-                onChange={(value) => {
-                  setToTime(value)
-                  setAllTime(false)
-                }}
-              />
-            </div>
+          <div className="flex flex-col gap-3">
+            {timeSlots.map((slot) => (
+              <div key={slot.id} className="flex items-center gap-3 w-full">
+                <div className="grid grid-cols-2 gap-4 flex-1">
+                  <div className="flex items-center gap-2 w-full">
+                    <span className="shrink-0 text-sm text-[#697586]">{t('From')}</span>
+                    <TimeField
+                      value={slot.from}
+                      locale={locale}
+                      onChange={(value) => updateTimeSlot(slot.id, 'from', value)}
+                    />
+                  </div>
+                  <div className="flex items-center gap-2 w-full">
+                    <span className="shrink-0 text-sm text-[#697586]">{t('To')}</span>
+                    <TimeField
+                      value={slot.to}
+                      locale={locale}
+                      onChange={(value) => updateTimeSlot(slot.id, 'to', value)}
+                    />
+                  </div>
+                </div>
+                {timeSlots.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removeTimeSlotRow(slot.id)}
+                    className="shrink-0 h-11 w-11 flex items-center justify-center rounded-lg border border-[#E3E8EF] text-[#D92D20] hover:bg-red-50 cursor-pointer"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={addTimeSlotRow}
+              className="w-fit text-xs text-primary font-medium flex items-center gap-1 cursor-pointer hover:underline"
+            >
+              <span className="text-base leading-none">+</span>
+              {t('Add another time')}
+            </button>
           </div>
         </div>
 

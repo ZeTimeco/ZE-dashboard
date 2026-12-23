@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import Transfer from './Dialog/Transfer';
+import { useRouter } from 'next/navigation';
 
 function Cards() {
   const {t} = useTranslation()
@@ -18,7 +19,7 @@ function Cards() {
   ];
 
   const [openTransfer , setOpenTransfer] = useState(false)
-
+  const router = useRouter()
   return (
     <>
       <main className='grid grid-cols-2 gap-4'>
@@ -78,7 +79,7 @@ function Cards() {
             </div>
 
             {/* Edit File */}
-            <button className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
+            <button onClick={()=>router.push(`/Pages/Activity_Settings/Beauty_salons_Module/Staff_and_Shift/Edit`)} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
               <img src="/images/icons/EditBlack.svg" alt="" className="w-4 h-4" />
               {t('Edit file')}
             </button>
