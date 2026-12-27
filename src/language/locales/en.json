@@ -2101,6 +2101,20 @@
   "Employee Registration":"Employee Registration",
   "Edit employee file":"Edit employee file",
   "Update job title, assigned branch, and eligibility for home-based services":"Update job title, assigned branch, and eligibility for home-based services",
+  "Preparing a work schedule":"Preparing a work schedule",
+  "Change branch":"Change branch",
+  "Salon Opening Hours":"Salon Opening Hours",
+  "Aligning in-home service days with salon operating hours":"Aligning in-home service days with salon operating hours",
+  "Home service requests are available to customers only on active days and within the delivery time slots specified below.":"Home service requests are available to customers only on active days and within the delivery time slots specified below.",
+  "Tracking work hours and shift schedules":"Tracking work hours and shift schedules",
+  "Owner reply":"Owner reply",
+  "Edit reply":"Edit reply",
+  "Reply as the owner":"Reply as the owner",
+  "Write your reply here":"Write your reply to {{name}} here...",
+  "Edit response":"Edit response",
+  "Owner's response":"Owner's response",
+  "The Package and Options":"The Package and Options",
+  
   
   
 
