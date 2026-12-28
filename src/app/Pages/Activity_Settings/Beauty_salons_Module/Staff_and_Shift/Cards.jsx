@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next';
+import { motion } from 'framer-motion';
 import Transfer from './Dialog/Transfer';
 import { useRouter } from 'next/navigation';
 
@@ -22,8 +23,14 @@ function Cards() {
   const router = useRouter()
   return (
     <>
-      <main className='grid grid-cols-2 gap-4'>
-        <article className='border border-[#DBDBDB] flex flex-col gap-2 p-4 rounded-3px'>
+      <main className='grid grid-cols-1 lg:grid-cols-2 gap-4'>
+        <motion.article
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          whileHover={{ y: -2, boxShadow: '0 8px 20px rgba(0, 0, 0, 0.06)' }}
+          className='border border-[#DBDBDB] hover:border-primary/40 bg-white flex flex-col gap-2 p-4 rounded-3px transition-colors duration-200'
+        >
           <section className='flex justify-between '>
             <div className='flex gap-2'>
               <div className='w-11 h-11 rounded-full'>
@@ -79,24 +86,24 @@ function Cards() {
             </div>
 
             {/* Edit File */}
-            <button onClick={()=>router.push(`/Pages/Activity_Settings/Beauty_salons_Module/Staff_and_Shift/Edit`)} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
+            <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} onClick={()=>router.push(`/Pages/Activity_Settings/Beauty_salons_Module/Staff_and_Shift/Edit`)} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] hover:border-primary/60 bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer transition-colors duration-200">
               <img src="/images/icons/EditBlack.svg" alt="" className="w-4 h-4" />
               {t('Edit file')}
-            </button>
+            </motion.button>
 
             {/* Availability */}
-            <button className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
+            <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] hover:border-primary/60 bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer transition-colors duration-200">
               <img src="/images/icons/clock.svg" alt="" className="w-4 h-4" />
               {t('Shift')}
-            </button>
+            </motion.button>
 
             {/* Transfer */}
-            <button onClick={()=>setOpenTransfer(true)} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer">
+            <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} onClick={()=>setOpenTransfer(true)} className="flex-1 h-10 px-2 flex items-center justify-center gap-1 rounded-full border border-[#D9D9D9] hover:border-primary/60 bg-white text-[#444444] text-sm whitespace-nowrap cursor-pointer transition-colors duration-200">
               <img src="/images/icons/rotate.svg" alt="" className="w-4 h-4" />
               {t('transfer')}
-            </button>
+            </motion.button>
           </section>
-        </article>
+        </motion.article>
         
       </main>
 

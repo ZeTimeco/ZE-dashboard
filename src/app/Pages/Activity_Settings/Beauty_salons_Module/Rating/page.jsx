@@ -1,6 +1,7 @@
 'use client'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion, MotionConfig } from 'framer-motion'
 
 const PREVIEW_LENGTH = 96
 
@@ -54,6 +55,7 @@ function RatingPage() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="flex flex-col">
       {reviews.map((review, index) => {
         const isLong = review.text.length > PREVIEW_LENGTH
@@ -62,8 +64,11 @@ function RatingPage() {
         const isEditing = editingId === review.id
 
         return (
-          <article
+          <motion.article
             key={review.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25, ease: 'easeOut', delay: index * 0.05 }}
             className={`py-5 ${index > 0 ? 'border-t border-[#E8EDF3]' : ''}`}
           >
             <header className="flex items-start justify-between gap-4">
@@ -136,20 +141,23 @@ function RatingPage() {
                     placeholder={t('Write your reply here', { name: review.name })}
                     className="h-11 flex-1 rounded-lg border border-[#E3E8EF] bg-white px-3 text-sm text-[#364152] outline-none placeholder:text-[#9AA4B2]"
                   />
-                  <button
-                    type="button"
-                    onClick={() => sendReply(review)}
-                    className="h-10 rounded-lg bg-primary px-5 text-sm text-white cursor-pointer hover:opacity-90"
-                  >
-                    {t('send')}
-                  </button>
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => sendReply(review)}
+                      className="h-10 rounded-lg bg-primary px-5 text-sm text-white cursor-pointer hover:opacity-90 transition-all duration-200"
+                    >
+                      {t('send')}
+                    </motion.button>
+                  </div>
                 </div>
-              </div>
-            )}
-          </article>
+              )}
+          </motion.article>
         )
       })}
     </div>
+    </MotionConfig>
   )
 }
 

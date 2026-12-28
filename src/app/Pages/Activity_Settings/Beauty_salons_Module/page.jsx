@@ -1,7 +1,6 @@
 'use client'
 import MainLayout from '@/app/Components/MainLayout/MainLayout'
 import React, { useEffect, useRef, useState } from 'react'
-import TitleOfSettingPage from './TitleOfSetting/page'
 import { useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion';
@@ -37,67 +36,82 @@ const contentVariants = {
 
 function Beauty_salons_ModulePage() {
 
-    const {t} = useTranslation() 
-    const searchParams = useSearchParams()
-  
-    const [activeTab, setActiveTab] = useState(1);
-    const tabsContainerRef = useRef(null);
-    const tabRefs = useRef({});
-  
-    const scrollToTab = (tabId) => {
-      const tabEl = tabRefs.current[tabId];
-      if (tabEl) {
-        tabEl.scrollIntoView({
-          behavior: 'smooth',
-          inline: 'center',
-          block: 'nearest',
-        });
-      }
-    };
-  
-    const handleTabClick = (tabId) => {
-      setActiveTab(tabId);
-      scrollToTab(tabId);
-    };
-  
-    useEffect(() => {
-      const tab = searchParams.get('tab')
-      if (tab) {
-        const tabNum = Number(tab);
-        setActiveTab(tabNum);
-        scrollToTab(tabNum);
-      }
-    }, [searchParams])
-  
-    useEffect(() => {
-      scrollToTab(activeTab);
-    }, [activeTab]);
-  
-    const menuTabBar = [
-      {id:1  , name:t('Business Profile and Establishment Branches') },
-      {id:2  , name:t('Customer Relationship Management (CRM)')  },
-      {id:3  , name:t('Reports and Financial Performance') },
-      {id:4  , name:t('Staff and Shift Schedules') },
-      {id:5  , name:t('Operating Hours and Duty Rosters') },
-      {id:6  , name:t('Reviews') },
-      {id:7  , name:t('Home Delivery Fees and Coverage Area')  },
-      {id:8  , name:t('The Package and Options')  },
-    ]
-  
-    const tabPages = {
-      1:  <Business_ProfilePage/>,
-      2:  <CRMpage/>,
-      3:  <Reports_and_FinancialPage/>,
-      4:  <Staff_and_ShiftPage/>,
-      5:  <Operating_HoursPage/>,
-      6:  <RatingPage />,
-      7:  <Home_Delivery_FeesPage/>,
-      8:  <Package_and_OptionsPage/>
+  const {t} = useTranslation() 
+  const searchParams = useSearchParams()
 
+  const [activeTab, setActiveTab] = useState(1);
+  const tabsContainerRef = useRef(null);
+  const tabRefs = useRef({});
+
+  const scrollToTab = (tabId) => {
+    const tabEl = tabRefs.current[tabId];
+    if (tabEl) {
+      tabEl.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
     }
+  };
+
+  const handleTabClick = (tabId) => {
+    setActiveTab(tabId);
+    scrollToTab(tabId);
+  };
+
+  useEffect(() => {
+    const tab = searchParams.get('tab')
+    if (tab) {
+      const tabNum = Number(tab);
+      setActiveTab(tabNum);
+      scrollToTab(tabNum);
+    }
+  }, [searchParams])
+
+  useEffect(() => {
+    scrollToTab(activeTab);
+  }, [activeTab]);
+
+  const menuTabBar = [
+    {id:1  , name:t('Business Profile and Establishment Branches') },
+    {id:2  , name:t('Customer Relationship Management (CRM)')  },
+    {id:3  , name:t('Reports and Financial Performance') },
+    {id:4  , name:t('Staff and Shift Schedules') },
+    {id:5  , name:t('Operating Hours and Duty Rosters') },
+    {id:6  , name:t('Reviews') },
+    {id:7  , name:t('Home Delivery Fees and Coverage Area')  },
+    {id:8  , name:t('The Package and Options')  },
+  ]
+
+  const tabPages = {
+    1:  <Business_ProfilePage/>,
+    2:  <CRMpage/>,
+    3:  <Reports_and_FinancialPage/>,
+    4:  <Staff_and_ShiftPage/>,
+    5:  <Operating_HoursPage/>,
+    6:  <RatingPage />,
+    7:  <Home_Delivery_FeesPage/>,
+    8:  <Package_and_OptionsPage/>
+
+  }
+  const activeTabTitle =  menuTabBar.find((tab) => tab.id === activeTab)?.name
+  
+
   return (
     <MainLayout>
-      <TitleOfSettingPage />
+      <div className='flex gap-4'>
+        <div className='relative w-fit h-14 bg-primary text-white rounded-3px flex items-center p-2.5'>
+          <span>مالك</span>
+          <span
+            className={`absolute -bottom-1 -end-2 w-3.5 h-3.5 rounded-full border-2 border-white bg-amber-400 transition-colors duration-200`}
+            title='ddd'
+          />
+        </div>
+        <div className='flex items-center'>
+          <h1 className='text-[#364152] text-xl font-bold'>{activeTabTitle}</h1>
+        </div>
+
+      </div>
 
         <div>
           {/* Tab Bar */}

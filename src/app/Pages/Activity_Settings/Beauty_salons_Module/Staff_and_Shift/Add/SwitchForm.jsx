@@ -55,8 +55,8 @@ function SwitchForm() {
 
 
   return (
-    <main className='grid grid-cols-2 gap-4'>
-      <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-3 rounded-3px flex justify-between '>
+    <main className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+      <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] hover:shadow-[0_4px_14px_0_rgba(0,0,0,0.08)] bg-white p-3 rounded-3px flex justify-between transition-shadow duration-200'>
         <div>
           <h3 className='text-[#364152] text-sm font-medium'>{t('Enabling the provision of home-based services')}</h3>
           <h6 className='text-[#939393] text-xs font-normal'>{t('Qualified for VIP at-home beauty appointments')}</h6>
@@ -67,7 +67,7 @@ function SwitchForm() {
 
       </section>
 
-      <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-3 rounded-3px flex justify-between'>
+      <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] hover:shadow-[0_4px_14px_0_rgba(0,0,0,0.08)] bg-white p-3 rounded-3px flex justify-between transition-shadow duration-200'>
         <div className='flex items-center'>
           <h3 className='text-[#364152] text-sm font-medium'>
             {isActive ? t('active') : t('inactive')}

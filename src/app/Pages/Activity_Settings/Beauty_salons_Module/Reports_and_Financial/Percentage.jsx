@@ -1,6 +1,7 @@
 'use client'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion } from 'framer-motion'
 
 const DEFAULT_SERVICES = [
   { id: 1, name: 'جلسة نضارة الوجه بذهب عيار 24', percentage: 85 },
@@ -12,13 +13,18 @@ function Percentage({ services = DEFAULT_SERVICES }) {
   const { t } = useTranslation()
 
   return (
-    <main className='border border-[#CDD5DF] rounded-3px bg-white p-4 flex flex-col gap-4'>
+    <motion.main
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3, ease: 'easeOut', delay: 0.08 }}
+      className='border border-[#CDD5DF] rounded-3px bg-white p-4 flex flex-col gap-4 shadow-2xs'
+    >
       <h1 className='text-[#364152] text-base font-medium'>
         {t('Most requested and popular services')}
       </h1>
 
       <div className='flex flex-col gap-4'>
-        {services.map((item) => {
+        {services.map((item, idx) => {
           const pct = Math.min(100, Math.max(0, Number(item.percentage) || 0))
           return (
             <div key={item.id ?? item.name} className='flex flex-col gap-1.5'>
@@ -28,16 +34,18 @@ function Percentage({ services = DEFAULT_SERVICES }) {
               </div>
 
               <div className='w-full h-2.5 bg-[#EEF2F6] rounded-full overflow-hidden'>
-                <div
-                  className='h-full bg-primary rounded-full transition-all duration-300'
-                  style={{ width: `${pct}%` }}
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${pct}%` }}
+                  transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 + idx * 0.08 }}
+                  className='h-full bg-primary rounded-full'
                 />
               </div>
             </div>
           )
         })}
       </div>
-    </main>
+    </motion.main>
   )
 }
 

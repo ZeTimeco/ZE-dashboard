@@ -2,6 +2,7 @@
 import { Dialog } from '@mui/material'
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion, MotionConfig } from 'framer-motion'
 
 const branches = [
   {
@@ -21,6 +22,7 @@ function Transfer({ open, setOpen }) {
   const [selectedBranch, setSelectedBranch] = useState(branches[0].id)
 
   return (
+    <MotionConfig reducedMotion="user">
     <Dialog
       open={open}
       onClose={() => setOpen(false)}
@@ -32,13 +34,16 @@ function Transfer({ open, setOpen }) {
       }}
     >
       <section className="px-6 mt-6 flex justify-end">
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.06, backgroundColor: '#F8FAFC' }}
+          whileTap={{ scale: 0.94 }}
+          transition={{ type: 'spring', stiffness: 400, damping: 22 }}
           onClick={() => setOpen(false)}
           className="border border-[#CDD5DF] hover:border-[#9AA4B2] w-12 h-12 rounded-[100px] flex justify-center items-center cursor-pointer transition-colors duration-200"
         >
           <img src="/images/icons/xx.svg" alt="" className="w-6 h-6" />
-        </button>
+        </motion.button>
       </section>
 
       <header className="px-6">
@@ -85,15 +90,18 @@ function Transfer({ open, setOpen }) {
           })}
         </div>
 
-        <button
+        <motion.button
           type="button"
+          whileHover={{ scale: 1.015, filter: 'brightness(1.05)' }}
+          whileTap={{ scale: 0.985 }}
           onClick={() => setOpen(false)}
-          className="w-full h-14 bg-primary text-white text-base font-medium rounded-lg hover:opacity-90 transition-opacity cursor-pointer"
+          className="w-full h-14 bg-primary text-white text-base font-medium rounded-lg shadow-xs hover:shadow-md transition-all cursor-pointer"
         >
           {t('Cancel')}
-        </button>
+        </motion.button>
       </main>
     </Dialog>
+    </MotionConfig>
   )
 }
 

@@ -196,16 +196,34 @@ function Content() {
                   {t('Set as active')}
                 </button>
               )}
-              <button className='border border-primary bg-[#FAEFD1] text-primary text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Working hours')}</button>
-              <button className='border border-[#4B9A5E] bg-[#E7FFED] text-[#4B9A5E] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Delivery fees')}</button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className='border border-primary bg-[#FAEFD1] text-primary text-sm font-normal h-10 px-4 rounded-3px cursor-pointer transition-colors duration-200 hover:bg-primary/15'
+              >
+                {t('Working hours')}
+              </motion.button>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
+                className='border border-[#4B9A5E] bg-[#E7FFED] text-[#4B9A5E] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer transition-colors duration-200 hover:bg-[#4B9A5E]/15'
+              >
+                {t('Delivery fees')}
+              </motion.button>
             </div>
             <div>
-              <button
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={()=>setOpenEdit(true)}              
-                className='flex gap-2 cursor-pointer' >
+                className='flex gap-2 items-center cursor-pointer'
+              >
                 <span><img src="/images/icons/EditYellow.svg" alt="" /></span>
                 <h4 className='text-primary text-base font-medium'>{t('Edit Branch')}</h4>
-              </button>
+              </motion.button>
             </div>
           </section>
 

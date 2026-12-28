@@ -3,6 +3,7 @@
 import { styled, Switch } from '@mui/material';
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import { motion, MotionConfig } from 'framer-motion'
 
 function Package_and_OptionsPage() {
   const {t} = useTranslation()
@@ -53,9 +54,15 @@ function Package_and_OptionsPage() {
   }));
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <main className='mt-4 flex flex-col gap-4'>
-        <section className='bg-[#EDEDED] py-3 px-4 rounded-3px flex flex-col gap-2'>
+        <motion.section
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25, ease: 'easeOut' }}
+          whileHover={{ y: -2, boxShadow: '0 8px 20px rgba(0, 0, 0, 0.04)' }}
+          className='bg-[#EDEDED] py-3 px-4 rounded-3px flex flex-col gap-2 transition-shadow duration-200'
+        >
 
           <div className='flex justify-between'>
             <p className='flex gap-1 '>
@@ -89,9 +96,14 @@ function Package_and_OptionsPage() {
           </h3>
 
 
-        </section>
+        </motion.section>
 
-        <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 rounded-3px'>
+        <motion.section
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, ease: 'easeOut', delay: 0.06 }}
+          className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] bg-white p-4 rounded-3px transition-shadow duration-200 hover:shadow-[0_4px_14px_0_rgba(0,0,0,0.08)]'
+        >
 
           <header>
               <h1 className='text-[#364152] text-base font-medium'>{t('Rules and regulations for immediate operation')}</h1>
@@ -123,11 +135,11 @@ function Package_and_OptionsPage() {
             </div>
           </div>
 
-        </section>
+        </motion.section>
 
       </main>
       
-    </>
+    </MotionConfig>
   )
 }
 
