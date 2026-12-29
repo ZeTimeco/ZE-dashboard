@@ -1,4 +1,4 @@
-import { addWaitlist, arrivedWaitlist, delayWaitlist, getQueuepreview, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, moveDirection, scanWaitlist, seatedWaitlist } from "@/redux/api/Pending_List/Pending_ListApi";
+import { addWaitlist, addWalkQueue, arrivedWaitlist, customerCall, delayWaitlist, getQueuepreview, getScanWaitlist, getWaitingList, getwaitlistAnalysis, getWalkQueue, getWalkServices, moveDirection, scanWaitlist, seatedWaitlist, startServe } from "@/redux/api/Pending_List/Pending_ListApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -126,7 +126,49 @@ export const getQueuepreviewThunk = createAsyncThunk('PendingList/getQueueprevie
   }
 )
 
+export const customerCallThunk = createAsyncThunk('PendingList/customerCall',
+  async({id} , {rejectWithValue})=>{
+    try{
+      const response = await customerCall({id})
+      return response
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
+export const startServeThunk = createAsyncThunk('PendingList/startServeThunk',
+  async({id} , {rejectWithValue})=>{
+    try{
+      const response = await startServe({id})
+      return response
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
+
+export const addWalkQueueThunk = createAsyncThunk('PendingList/addWalkQueueThunk',
+  async(formData, {rejectWithValue})=>{
+    try{
+      const response = await addWalkQueue(formData)
+      return response
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
+
+export const getWalkServicesThunk = createAsyncThunk('PendingList/getWalkServices',
+  async(_ , {rejectWithValue})=>{
+    try{
+      const response = await getWalkServices()
+      return response.data
+    }catch(error){
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
 
 
@@ -139,7 +181,8 @@ const initialState = {
   getScanWaitlist:null,
 
   getWalkQueue:[],
-  getQueuepreview:null
+  getQueuepreview:null,
+  getWalkServices:[]
 
 
 
@@ -299,6 +342,59 @@ const Pending_ListSlice = createSlice({
         state.error = null;
       })
       .addCase(getQueuepreviewThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //customerCallThunk
+      .addCase(customerCallThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(customerCallThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(customerCallThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //startServeThunk
+      .addCase(startServeThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(startServeThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(startServeThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //addWalkQueueThunk
+      .addCase(addWalkQueueThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(addWalkQueueThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(addWalkQueueThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload; 
+      })
+      //getWalkServicesThunk
+      .addCase(getWalkServicesThunk.pending , (state)=>{
+        state.loading =true,
+        state.error = null
+      })
+      .addCase(getWalkServicesThunk.fulfilled , (state , action)=>{
+        state.loading = false;
+        state.getWalkServices = action.payload; 
+        state.error = null;
+      })
+      .addCase(getWalkServicesThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload; 
       })

@@ -38,7 +38,7 @@ const dropdownVariants = {
   },
 }
 
-function Content() {
+function Content({getWalkServices}) {
   const { t, i18n } = useTranslation()
 
   const [phone, setPhone] = useState('')
@@ -84,7 +84,7 @@ function Content() {
   const [selected1, setSelected1] = useState(null);
   const [searchValue1, setSearchValue1] = useState("");
   const dropdownRef1 = useRef(null);
-  const optionCustomer = ["1", "2"];
+  const optionCustomer = getWalkServices?.services
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -96,9 +96,6 @@ function Content() {
     };
   }, []);
 
-  const filteredOptions = optionCustomer.filter((opt) =>
-    opt.toLowerCase().includes(searchValue1.toLowerCase())
-  );
 
   return (
     <motion.main
@@ -266,20 +263,20 @@ function Content() {
               initial="hidden"
               animate="visible"
               exit="exit"
-              className="absolute top-full left-0 w-full bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto mt-1"
+              className="absolute top-full left-0 w-full  bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto mt-1"
             >
-              {filteredOptions.length > 0 ? (
-                filteredOptions.map((opt) => (
+              {optionCustomer.length > 0 ? (
+                optionCustomer.map((opt) => (
                   <li
-                    key={opt}
+                    key={opt?.id}
                     onClick={() => {
-                      setSelected1(opt);
+                      setSelected1(opt?.name);
                       setSearchValue1("");
                       setOpen1(false);
                     }}
                     className="p-3 hover:bg-[#F5F5F5] cursor-pointer transition-colors duration-150"
                   >
-                    {opt}
+                    {opt?.name}
                   </li>
                 ))
               ) : (
@@ -287,17 +284,6 @@ function Content() {
                   No results found
                 </li>
               )}
-
-              <motion.button
-                type="button"
-                whileHover={{ filter: 'brightness(1.05)' }}
-                whileTap={{ scale: 0.99 }}
-                className="p-3 bg-primary cursor-pointer w-full flex justify-center items-center gap-2 transition-all duration-200"
-                onClick={() => setOpenAddCustomer(true)}
-              >
-                <span><img src="/images/icons/AddIcon.svg" alt="" /></span>
-                <span className='text-white'>{t('Add client')}</span>
-              </motion.button>
             </motion.ul>
           )}
         </AnimatePresence>

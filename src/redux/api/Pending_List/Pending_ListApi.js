@@ -62,3 +62,23 @@ export const getQueuepreview = async()=>{
   const response = await API.get('/provider/beauty-salons/queue-preview')
   return response.data
 }
+
+export const customerCall = async({id})=>{
+  const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/call`)
+  return response.data
+}
+
+export const startServe = async({id})=>{
+  const response = await API.post(`/provider/beauty-salons/walk-in-queue/${id}/serve`)
+  return response.data
+}
+
+export const addWalkQueue = async(formData)=>{
+  const response = await API.post(`/provider/beauty-salons/walk-in-queue` , formData)
+  return response.data
+}
+
+export const getWalkServices = async()=>{
+  const response = await API.get('/provider/beauty-salons/walk-in/services')
+  return response.data
+}

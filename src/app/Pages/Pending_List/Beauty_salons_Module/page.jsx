@@ -5,9 +5,12 @@ import { MotionConfig } from 'framer-motion'
 import TitleOfService from './TitleOfService'
 import Cards from './Cards'
 import { useDispatch, useSelector } from 'react-redux'
-import { getQueuepreviewThunk, getWalkQueueThunk, moveDirectionThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
+import { useTranslation } from 'react-i18next'
+import { toast } from 'react-toastify'
+import { customerCallThunk, getQueuepreviewThunk, getWalkQueueThunk, moveDirectionThunk, startServeThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
 
 function Beauty_salons_ModulePage() {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
   const {getWalkQueue , getQueuepreview} = useSelector((state)=>state.PendingList)
   useEffect(()=>{
@@ -24,11 +27,34 @@ function Beauty_salons_ModulePage() {
     }
   }, [dispatch])
 
+  const handleCall = useCallback(async (id) => {
+    try {
+      const res = await dispatch(customerCallThunk({ id })).unwrap()
+      toast.success(res?.message || t('Customer called successfully'))
+      await dispatch(getWalkQueueThunk())
+    } catch (error) {
+      toast.error(error?.message || t('Something went wrong'))
+      console.error('Error calling customer:', error)
+    }
+  }, [dispatch, t])
+
+  const handleServe = useCallback(async (id) => {
+    try {
+      const res = await dispatch(startServeThunk({ id })).unwrap()
+      toast.success(res?.message || t('Service started successfully'))
+      await dispatch(getWalkQueueThunk())
+      await dispatch(getQueuepreviewThunk())
+    } catch (error) {
+      toast.error(error?.message || t('Something went wrong'))
+      console.error('Error starting service:', error)
+    }
+  }, [dispatch, t])
+
   return (
     <MainLayout>
       <MotionConfig reducedMotion="user">
         <TitleOfService getQueuepreview={getQueuepreview} />
-        <Cards getWalkQueue={getWalkQueue} onMove={handleMove}/>
+        <Cards getWalkQueue={getWalkQueue} onMove={handleMove} onCall={handleCall} onServe={handleServe}/>
       </MotionConfig>
     </MainLayout>
   )
