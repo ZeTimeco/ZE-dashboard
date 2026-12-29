@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content';
 
-function AddPage({open , setOpen}) {
+function AddPage({open , setOpen ,getQueuepreview}) {
   const {t} = useTranslation();
 
   return (
@@ -57,12 +57,12 @@ function AddPage({open , setOpen}) {
             <div className='flex justify-between'>
               <p className='text-[#4E4E4E] text-sm font-normal'>
                 <span>{t('Attributive arrangement')} : </span>
-                <span>#3</span>
+                <span>#{getQueuepreview?.position}</span>
               </p>
 
               <p className='text-[#4E4E4E] text-sm font-normal'>
                 <span>{t('Expected wait')} : </span>
-                <span>85 دقيقة</span>
+                <span>{getQueuepreview?.expected_wait_minutes} {t('minute')}</span>
               </p>
             </div>
           </motion.section>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import AddPage from './Add/page'
 
-function TitleOfService() {
+function TitleOfService({getQueuepreview}) {
   const {t} = useTranslation()
 
   const [open ,setOpen] = useState(false)
@@ -47,7 +47,7 @@ function TitleOfService() {
         </motion.button>
       </motion.div>
 
-      <AddPage open={open} setOpen={setOpen} />
+      <AddPage open={open} setOpen={setOpen} getQueuepreview={getQueuepreview} />
     </>
   )
 }
