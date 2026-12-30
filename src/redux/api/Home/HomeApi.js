@@ -118,3 +118,31 @@ export const getCompanyDashboard = async () => {
   return response.data
 }
 
+
+/************************************* */
+/**salon */
+export const getDashboard = async()=>{
+  const response = await API.get('/provider/beauty-salons/dashboard')
+  return response.data
+}
+
+export const getActivity = async()=>{
+  const response = await API.get('/provider/beauty-salons/activity')
+  return response.data
+}
+
+export const OpenBranch = async(emergency_closure) =>{
+  const payload = typeof emergency_closure === 'boolean' ? { emergency_closure } : emergency_closure
+  const response = await API.post(`/provider/beauty-salons/settings` , payload)
+  return response.data
+}
+
+export const acceptBooking = async(id) =>{
+  const response = await API.post(`/provider/beauty-salons/bookings/${id}/accept`)
+  return response.data
+}
+
+export const rejectBooking = async(id) =>{
+  const response = await API.post(`/provider/beauty-salons/bookings/${id}/reject`)
+  return response.data
+}

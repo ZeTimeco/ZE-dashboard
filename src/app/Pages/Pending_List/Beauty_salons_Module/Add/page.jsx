@@ -5,21 +5,54 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content';
 import { useDispatch, useSelector } from 'react-redux'
-import { getWalkServicesThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
+import { toast } from 'react-toastify'
+import { addWalkQueueThunk, getQueuepreviewThunk, getWalkQueueThunk, getWalkServicesThunk } from '@/redux/slice/Pending_List/Pending_ListSlice'
+import { getDashboardThunk } from '@/redux/slice/Home/HomeSlice'
 
 function AddPage({open , setOpen ,getQueuepreview}) {
   const {t} = useTranslation();
-  // const [formData , setFormData] = useState({
-    
-  // })
-
   const dispatch = useDispatch();
   const {getWalkServices} = useSelector((state)=>state.PendingList)
+  const {getDashboard} = useSelector((state)=>state.Home)
+
+  const [formData , setFormData] = useState({
+    branch_id: getDashboard?.current_branch?.id || '',
+    customer_name:'',
+    customer_phone:'',
+    service_name_ar:'',
+  })
+
   useEffect(()=>{
     dispatch(getWalkServicesThunk())
-  },[dispatch])
+    if (!getDashboard) {
+      dispatch(getDashboardThunk())
+    }
+  },[dispatch, getDashboard])
 
-  console.log('getWalkServices' , getWalkServices);
+  useEffect(() => {
+    const branchId = getDashboard?.current_branch?.id
+    if (branchId) {
+      setFormData((prev) => ({ ...prev, branch_id: branchId }))
+    }
+  }, [getDashboard])
+
+  const handleSave = async () =>  {
+    try {
+      const res = await dispatch(addWalkQueueThunk(formData)).unwrap()
+      toast.success(res?.message || t('Added to waiting list successfully'))
+      await dispatch(getWalkQueueThunk())
+      await dispatch(getQueuepreviewThunk())
+      setFormData({
+        branch_id: getDashboard?.current_branch?.id || '',
+        customer_name: '',
+        customer_phone: '',
+        service_name_ar: '',
+      })
+      setOpen(false)
+    } catch (error) {
+      toast.error(error?.message || t('Something went wrong'))
+    }
+  }
   return (
     <MotionConfig reducedMotion="user">
       <Dialog
@@ -56,7 +89,7 @@ function AddPage({open , setOpen ,getQueuepreview}) {
         <div className="border border-[#E3E8EF] my-4" />
 
         <div className='px-6'>
-          <Content getWalkServices={getWalkServices}/>
+          <Content getWalkServices={getWalkServices} formData={formData} setFormData={setFormData}/>
 
           {/* note */}
           <motion.section
@@ -82,6 +115,7 @@ function AddPage({open , setOpen ,getQueuepreview}) {
           {/* btn */}
           <motion.button
             type="button"
+            onClick={handleSave}
             whileHover={{ scale: 1.015, filter: 'brightness(1.05)' }}
             whileTap={{ scale: 0.985 }}
             transition={{ type: 'spring', stiffness: 400, damping: 24 }}

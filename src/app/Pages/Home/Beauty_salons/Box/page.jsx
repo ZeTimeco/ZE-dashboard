@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 
-function BoxPage() {
+function BoxPage({getDashboard}) {
   const {t} = useTranslation();
 
   const cardVariants = {
@@ -43,7 +43,7 @@ function BoxPage() {
           </div>
           <div className='mt-4 '>
             <p className='text-[#364152] text-lg  font-medium tracking-tight'>
-              2 {t('Reservations')}
+              {getDashboard?.stats?.pending_bookings} {t('Reservations')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-red-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
@@ -68,7 +68,7 @@ function BoxPage() {
           </div>
           <div className='mt-4'>
             <p className='text-[#364152] text-lg font-medium tracking-tight'>
-              2 {t('EGP')}
+              {getDashboard?.stats?.today_revenue?.amount} {t('EGP')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-emerald-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
@@ -93,7 +93,7 @@ function BoxPage() {
           </div>
           <div className='mt-4 '>
             <p className='text-[#364152] text-lg font-medium tracking-tight'>
-              2 {t('Waiting')}
+              {getDashboard?.stats?.live_queue_count} {t('Waiting')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-amber-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>
@@ -119,7 +119,7 @@ function BoxPage() {
 
           <div className='mt-4 '>
             <p className='text-[#364152] text-lg font-medium tracking-tight flex items-center gap-1.5'>
-              2 {t('Customers')}
+              {getDashboard?.stats?.in_service_now} {t('Customers')}
             </p>
           </div>
           <div className='absolute -bottom-6 -left-6 w-20 h-20 bg-violet-500/5 rounded-3px blur-xl pointer-events-none group-hover:scale-150 transition-transform duration-500'></div>

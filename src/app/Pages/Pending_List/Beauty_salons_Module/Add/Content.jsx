@@ -38,7 +38,7 @@ const dropdownVariants = {
   },
 }
 
-function Content({getWalkServices}) {
+function Content({getWalkServices, formData, setFormData}) {
   const { t, i18n } = useTranslation()
 
   const [phone, setPhone] = useState('')
@@ -84,7 +84,9 @@ function Content({getWalkServices}) {
   const [selected1, setSelected1] = useState(null);
   const [searchValue1, setSearchValue1] = useState("");
   const dropdownRef1 = useRef(null);
-  const optionCustomer = getWalkServices?.services
+  const optionCustomer = (getWalkServices?.services || []).filter((opt) =>
+    !searchValue1 || opt?.name?.toLowerCase().includes(searchValue1.toLowerCase())
+  )
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -104,13 +106,15 @@ function Content({getWalkServices}) {
       animate="visible"
       className='flex flex-col gap-4 mb-4'
     >
-      {/* Email */}
+      {/* Client's Full Name */}
       <motion.section variants={sectionVariants} className="w-full">
-        <label className="text-[#28292A] text-sm font-medium mb-2 block"> {t("Email")} </label>
+        <label className="text-[#28292A] text-sm font-medium mb-2 block"> {t("Client's Full Name")} </label>
         <input
           type="text"
-          placeholder={t("Enter your email address")}
-          className="w-full h-14 p-3 border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
+          value={formData?.customer_name || ''}
+          onChange={(e) => setFormData?.((prev) => ({ ...prev, customer_name: e.target.value }))}
+          placeholder={t("Client's Full Name")}
+          className="w-full h-14 p-3 border border-[#CDD5DF] focus:border-primary text-sm text-[#364152] placeholder:text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
         />
       </motion.section>
 
@@ -127,7 +131,14 @@ function Content({getWalkServices}) {
               type="tel"
               name="phone"
               value={phone}
-              onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, '')
+                setPhone(digits)
+                setFormData?.((prev) => ({
+                  ...prev,
+                  customer_phone: digits ? `${countryCode}${digits}` : '',
+                }))
+              }}
               placeholder="000000000"
               className="h-14 p-3 w-full border border-[#CDD5DF] border-l-0 rounded-3px rounded-l-none placeholder-[#9A9A9A] placeholder:text-sm outline-none transition-colors duration-200 focus:border-primary text-sm text-[#364152]"
             />
@@ -190,6 +201,12 @@ function Content({getWalkServices}) {
                             setCountryCode(c.code)
                             setSearchCountry('')
                             setOpenCountry(false)
+                            if (phone) {
+                              setFormData?.((prev) => ({
+                                ...prev,
+                                customer_phone: `${c.code}${phone}`,
+                              }))
+                            }
                           }}
                           className={`px-3 py-2.5 hover:bg-[#F5F5F5] cursor-pointer flex items-center justify-between transition-colors duration-150 text-sm ${
                             (countryCode === c.code || selectedCountry?.id === c.id)
@@ -240,6 +257,7 @@ function Content({getWalkServices}) {
               setSearchValue1(e.target.value);
               setOpen1(true);
               setSelected1(null);
+              setFormData?.((prev) => ({ ...prev, service_name_ar: e.target.value }));
             }}
             className="w-full h-14 p-3 border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
           />
@@ -273,6 +291,7 @@ function Content({getWalkServices}) {
                       setSelected1(opt?.name);
                       setSearchValue1("");
                       setOpen1(false);
+                      setFormData?.((prev) => ({ ...prev, service_name_ar: opt?.name || '' }));
                     }}
                     className="p-3 hover:bg-[#F5F5F5] cursor-pointer transition-colors duration-150"
                   >

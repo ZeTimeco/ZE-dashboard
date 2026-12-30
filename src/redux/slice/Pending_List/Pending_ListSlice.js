@@ -184,8 +184,6 @@ const initialState = {
   getQueuepreview:null,
   getWalkServices:[]
 
-
-
 }
 
 

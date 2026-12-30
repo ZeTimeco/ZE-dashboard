@@ -2,24 +2,43 @@
 import { AnimatePresence ,motion } from 'framer-motion';
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { getDashboardThunk, OpenBranchThunk } from '@/redux/slice/Home/HomeSlice';
 
-function TitleOfServicesPage() {
+function TitleOfServicesPage({getDashboard}) {
   const { t } = useTranslation();
+  const dispatch = useDispatch();
 
     const [open, setOpen] = useState(false);
     const dropdownRef = useRef(null);
   
     const extractOptions = [
       { key: "open", label: t("open"), color: "bg-green-500" },
-      { key: "busy", label: t("busy"), color: "bg-red-500" },
       { key: "closed", label: t("closed"), color: "bg-yellow-400" },
     ];
     const [selectedKey, setSelectedKey] = useState(extractOptions[0].key);
     const selectedOption = extractOptions.find((item) => item.key === selectedKey) || extractOptions[0];
 
-    const handleStatusChange = (item) => {
+    useEffect(() => {
+      const isClosed =
+        getDashboard?.current_branch?.emergency_closure ??
+        getDashboard?.emergency_closure;
+      if (typeof isClosed === 'boolean') {
+        setSelectedKey(isClosed ? 'closed' : 'open');
+      }
+    }, [getDashboard]);
+
+    const handleStatusChange = async (item) => {
+      const prevKey = selectedKey;
       setSelectedKey(item.key);
       setOpen(false);
+      try {
+        await dispatch(OpenBranchThunk(item.key === 'closed')).unwrap();
+        dispatch(getDashboardThunk());
+      } catch (error) {
+        setSelectedKey(prevKey);
+        console.error('Error updating branch status:', error);
+      }
     };
   
     useEffect(() => {
@@ -48,8 +67,8 @@ function TitleOfServicesPage() {
             />
           </div>
           <div>
-            <h1 className='text-[#364152] text-xl font-bold'>فرع برج المملكة الرئيسي</h1>
-            <h3 className='text-[#4B5565] text-lg font-normal'>مركز الصالون • جميع الأنظمة نشطة</h3>
+            <h1 className='text-[#364152] text-xl font-bold'>{getDashboard?.current_branch?.name}</h1>
+            <h3 className='text-[#4B5565] text-lg font-normal'>{getDashboard?.current_branch?.location_label}</h3>
           </div>
 
         </div>

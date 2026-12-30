@@ -1,4 +1,4 @@
-import { changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
+import { acceptBooking, changeStatus, ConfirmDelivery, ConfirmPickUp, getActiveDelivery, getActivity, getBookingNew, getBookingOngoing, getCompanyDashboard, getconversationsLatestUnseen, getcounters, getDashboard, getDriverSettings, getParcelHome, getPropertiesAnalysis, getPropertiesTop, getProviderRate, getProviderState, gettopThreeBookings, getUpcoming, getWaitlist, OpenBranch, rejectBooking, setModuleId, updateBookingStatus } from "@/redux/api/Home/HomeApi";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 
@@ -234,6 +234,64 @@ export const getCompanyDashboardThunk = createAsyncThunk('parcel/getCompanyDashb
 ) 
 
 
+/********************** */
+/**salon */
+
+export const getDashboardThunk = createAsyncThunk('home/getDashboard',
+  async(_ , thunkAPI)=>{
+    try{
+      const response = await getDashboard()
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
+export const getActivityThunk = createAsyncThunk('home/getActivity',
+  async(_ , thunkAPI)=>{
+    try{
+      const response = await getActivity()
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
+export const OpenBranchThunk = createAsyncThunk('home/OpenBranch',
+  async(emergency_closure , thunkAPI)=>{
+    try{
+      const response = await OpenBranch(emergency_closure)
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
+export const acceptBookingThunk = createAsyncThunk('home/acceptBooking',
+  async(id , thunkAPI)=>{
+    try{
+      const response = await acceptBooking(id)
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
+export const rejectBookingThunk = createAsyncThunk('home/rejectBooking',
+  async(id , thunkAPI)=>{
+    try{
+      const response = await rejectBooking(id)
+      return response.data
+    }catch (error) {
+      return thunkAPI.rejectWithValue(error.response?.data)
+    }
+  }
+)
+
 const initialState = {
   loading:false,
   error:null,
@@ -253,6 +311,10 @@ const initialState = {
   getParcelHome:null,
   getActiveDelivery:null,
   getCompanyDashboard:null,
+
+  getDashboard:null,
+  getActivity:null,
+
 
 
 
@@ -548,6 +610,73 @@ const homeSlice = createSlice({
         state.error = null;
       })
       .addCase(getCompanyDashboardThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getDashboardThunk
+      .addCase(getDashboardThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getDashboardThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getDashboard = action.payload;
+        state.error = null;
+      })
+      .addCase(getDashboardThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getActivityThunk
+      .addCase(getActivityThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getActivityThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getActivity = action.payload;
+        state.error = null;
+      })
+      .addCase(getActivityThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //OpenBranchThunk
+      .addCase(OpenBranchThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(OpenBranchThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(OpenBranchThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //acceptBookingThunk
+      .addCase(acceptBookingThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(acceptBookingThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(acceptBookingThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //rejectBookingThunk
+      .addCase(rejectBookingThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(rejectBookingThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.error = null;
+      })
+      .addCase(rejectBookingThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

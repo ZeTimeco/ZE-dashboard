@@ -31,7 +31,9 @@ function Rapid_operational_proceduresPage() {
           {t('Add entry without an appointment')}
         </button>
 
-        <button className='border border-[#CDD5DF] h-14 text-[#4B5565] text-base font-bold rounded-3px cursor-pointer
+        <button
+          onClick={()=>router.push('/Pages/Activity_Settings?tab=3')}
+          className='border border-[#CDD5DF] h-14 text-[#4B5565] text-base font-bold rounded-3px cursor-pointer
           transition-all duration-300 ease-in-out
           hover:border-primary hover:text-primary hover:-translate-y-1 hover:shadow-md
           active:scale-[0.98]
@@ -39,7 +41,9 @@ function Rapid_operational_proceduresPage() {
           {t('Financial Affairs')}
         </button>
 
-        <button className='border border-[#CDD5DF] h-14 text-[#4B5565] text-base font-bold rounded-3px cursor-pointer
+        <button 
+          onClick={()=>router.push('/Pages/Activity_Settings?tab=4')}
+          className='border border-[#CDD5DF] h-14 text-[#4B5565] text-base font-bold rounded-3px cursor-pointer
           transition-all duration-300 ease-in-out
           hover:border-primary hover:text-primary hover:-translate-y-1 hover:shadow-md
           active:scale-[0.98]
